@@ -49,10 +49,19 @@ ORO_BRILLO='rgba(255,226,140,0.75)'    # resplandor de los iconos
 ORO_RADIO_BRILLO='3px'
 ORO_LINEA_PX='3px'                   # espesor de las lineas doradas del encabezado y de la barra inferior
 ORO_BORDE_PX='1.5px'                 # espesor del borde dorado de las tarjetas
+# Marco dorado que RODEA un recuadro (video de Historias): dorado medio en todo el contorno y un brillo suave en el centro de arriba y de abajo.
+# En las paletas claras el dorado medio no contrasta con el fondo (menos de 3:1): lo separa una linea oscura por fuera (3:1 o mas). Nocturna no la necesita.
+def marco_dorado(base,brillo):
+    return 'conic-gradient(from 0deg, %(l)s, %(b)s 45deg, %(b)s 135deg, %(l)s 180deg, %(b)s 225deg, %(b)s 315deg, %(l)s)'%dict(b=base,l=brillo)
+ORO_MARCO=marco_dorado('#D6AA45','#E2B94F')
+ORO_MARCO_LINEA='#75560F'            # linea oscura exterior del marco
+ORO_MARCO_LINEA_PX='1px'
 # Marfil (barra clara): el dorado vivo se pierde sobre claro; iconos de bronce metalico y lineas con extremos mas oscuros
 BRONCE_OSCURO='#7A4A1F'; BRONCE_CLARO='#B07A33'
 MARFIL_LINEA='linear-gradient(90deg, #5E3A0C, #B9770E 30%, #F0C14B 50%, #C48414 70%, #5E3A0C)'
 MARFIL_BORDE='#C9921A'
+MARFIL_MARCO=marco_dorado('#C48414','#D49A22')
+MARFIL_MARCO_LINEA='#6E470A'
 # Nocturna (fondo oscuro): resplandor un poco mas fuerte
 NOCTURNA_RADIO_BRILLO='5px'
 # ---- Azul clasico (piloto de texturas por capas): cuero en encabezado/barra, papel en el fondo, algodon en tarjetas ----
@@ -121,7 +130,7 @@ def derivar(n):
         d['sobre_nav_suave']=mix(x,nv,0.1)
         d['acento_nav']=hasta(a,'#000000',[nv],4.6)          # texto dorado oscuro sobre barra clara
         d['icono_nav']=BRONCE_CLARO; d['icono_tipo']='bronce'
-        d['oro_linea']=MARFIL_LINEA; d['oro_borde']=MARFIL_BORDE; d['oro_brillo']='rgba(255,255,255,0.85)'; d['oro_radio']='2px'; d['oro_sombra']='rgba(122,74,31,0.45)'
+        d['oro_linea']=MARFIL_LINEA; d['oro_borde']=MARFIL_BORDE; d['oro_marco']=MARFIL_MARCO; d['oro_marco_linea']=MARFIL_MARCO_LINEA; d['oro_brillo']='rgba(255,255,255,0.85)'; d['oro_radio']='2px'; d['oro_sombra']='rgba(122,74,31,0.45)'
         d['principal']=x; d['sobre_principal']='#FFFFFF'
         d['cita']=hasta(a,'#000000',[d['tarjeta_efectiva'],f],4.6)
         d['oscuro']=x; d['sobre_oscuro']=nv
@@ -134,6 +143,7 @@ def derivar(n):
         d['acento_nav']=hasta(ORO_TEXTO,'#FFFFFF',[nv],4.6)
         d['icono_nav']=ORO_ICONO; d['icono_tipo']='vivo'
         d['oro_radio']=NOCTURNA_RADIO_BRILLO
+        d['oro_marco_linea']='transparent'        # fondo oscuro: el dorado ya contrasta
         d['principal']=a; d['sobre_principal']=f
         d['cita']=hasta(a,'#FFFFFF',[t,f],4.6)
         d['oscuro']=nv; d['sobre_oscuro']=d['acento_nav']
@@ -160,6 +170,7 @@ def derivar(n):
         d['cita']=x                      # referencias y titulos: #172B47
         d['sombra_rgb']='0,0,0'
     d.setdefault('acento_btn',a)
+    d.setdefault('oro_marco',ORO_MARCO); d.setdefault('oro_marco_linea',ORO_MARCO_LINEA)
     d.setdefault('oro_linea',ORO_LINEA); d.setdefault('oro_borde',ORO_BORDE); d.setdefault('oro_brillo',ORO_BRILLO); d.setdefault('oro_radio',ORO_RADIO_BRILLO); d.setdefault('oro_sombra','rgba(0,0,0,0.35)')
     if n!='marfil':
         d['sobre_acento']=hasta(x if L(x)<0.5 else f,'#000000' if L(x)<0.5 else '#FFFFFF',[d['acento_btn']],4.6)
@@ -184,7 +195,7 @@ def css():
         v=[('fondo',d['fondo']),('tarjeta',d['tarjeta_css']),('tarjeta-solida',d['tarjeta']),('texto',d['texto']),('nav',d['nav']),('acento',d['acento']),
            ('sobre-nav',d['sobre_nav']),('sobre-nav-suave',d['sobre_nav_suave']),('acento-nav',d['acento_nav']),('icono-nav',d['icono_nav']),
            ('principal',d['principal']),('sobre-principal',d['sobre_principal']),('cita',d['cita']),
-           ('oscuro',d['oscuro']),('sobre-oscuro',d['sobre_oscuro']),('sobre-acento',d['sobre_acento']),('acento-btn',d['acento_btn']),('oro-linea',d['oro_linea']),('oro-borde',d['oro_borde']),('oro-icono',d['icono_nav']),('oro-brillo',d['oro_brillo']),('oro-radio',d['oro_radio']),('oro-sombra',d['oro_sombra']),
+           ('oscuro',d['oscuro']),('sobre-oscuro',d['sobre_oscuro']),('sobre-acento',d['sobre_acento']),('acento-btn',d['acento_btn']),('oro-linea',d['oro_linea']),('oro-borde',d['oro_borde']),('oro-marco',d['oro_marco']),('oro-marco-linea',d['oro_marco_linea']),('oro-icono',d['icono_nav']),('oro-brillo',d['oro_brillo']),('oro-radio',d['oro_radio']),('oro-sombra',d['oro_sombra']),
            ('btn-nav-bg',d['btn_nav_bg']),('btn-nav-borde',d['btn_nav_borde']),
            ('principal-rgb',triple(d['principal'])),('texto-rgb',triple(d['texto'])),('acento-rgb',triple(d['acento'])),('hero-rgb',triple(d['hero'])),
            ('titulo-rollo','#3B2A1C' if n=='nocturna' else (d['texto'] if (marfil or azul) else d['nav'])),
@@ -249,6 +260,7 @@ def css():
   --borde-tarjeta: var(--oro-borde);
   --oro-linea-px: @@LINEA_PX@@;
   --oro-borde-px: @@BORDE_PX@@;
+  --oro-marco-linea-px: @@MARCO_LINEA_PX@@;
   --sombra-tarjeta: 0 1px 3px rgba(var(--sombra-rgb), 0.16), 0 8px 14px -8px rgba(var(--sombra-rgb), 0.22);
   --texto-suave: color-mix(in srgb, var(--texto) 82%, var(--tarjeta-solida));
   --fondo-exterior: var(--nav);
@@ -421,7 +433,7 @@ nav .item { -webkit-tap-highlight-color: transparent; }   /* sin el recuadro azu
 """ % dict(dict(material_android='piedra verde',sombra_android='24,38,5'),**dict(r,nn=nn,nombre=NOMBRES[nn])))
         if r.get('franja'):
             o.append(FRANJA % dict(nn=nn,nombre=NOMBRES[nn]))
-    return ''.join(o).replace('@@VELO@@',str(VELO_HERO)).replace('@@LINEA_PX@@',ORO_LINEA_PX).replace('@@BORDE_PX@@',ORO_BORDE_PX)
+    return ''.join(o).replace('@@VELO@@',str(VELO_HERO)).replace('@@LINEA_PX@@',ORO_LINEA_PX).replace('@@BORDE_PX@@',ORO_BORDE_PX).replace('@@MARCO_LINEA_PX@@',ORO_MARCO_LINEA_PX)
 
 # Franja inferior de una sola superficie de piedra (barra de la app + zona de Android) con la barra enmarcada en oro.
 # Capas dentro de nav: ::before piedra (-3), ::after marco (-2), separadores y luz de la pestana activa (-1).

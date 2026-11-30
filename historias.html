@@ -312,10 +312,18 @@ html[data-tema="ambar"]{--critico-fondo:#FFF3E5;--critico-barra:#93421D}
     max-width: min(230px, 29vh);
     aspect-ratio: 9 / 16;
     margin: 0 auto 2.2vh;
-    border-radius: 6px 22px 6px 22px;
+    /* Borde dorado que rodea el recuadro (--oro-marco de cada paleta), con el grosor de las lineas del encabezado y la barra, y linea exterior (--oro-marco-linea; transparente en Nocturna). Va POR FUERA del video:
+       con content-box el ancho y el 9:16 son los de la imagen, y el radio exterior suma el grosor. */
+    box-sizing: content-box;
+    width: calc(100% - 2 * var(--oro-linea-px));
+    border: var(--oro-linea-px) solid transparent;
+    border-radius: calc(6px + var(--oro-linea-px)) calc(22px + var(--oro-linea-px));
     overflow: hidden;
-    box-shadow: 0 10px 24px rgba(var(--sombra-rgb),0.25);
-    background: var(--oscuro) center / cover no-repeat;
+    box-shadow: 0 0 0 var(--oro-marco-linea-px) var(--oro-marco-linea), 0 10px 24px rgba(var(--sombra-rgb),0.25);
+    background:
+      var(--miniatura, none) center / cover no-repeat padding-box,
+      linear-gradient(var(--oscuro), var(--oscuro)) padding-box,
+      var(--oro-marco) border-box;
   }
 
   .video-embebido { position: relative; cursor: pointer; }
@@ -348,6 +356,7 @@ html[data-tema="ambar"]{--critico-fondo:#FFF3E5;--critico-barra:#93421D}
     height: 100vh !important;
     margin: 0 !important;
     aspect-ratio: auto !important;
+    border: 0 !important;
     border-radius: 0 !important;
     box-shadow: none !important;
     background: #000 !important;
@@ -358,6 +367,7 @@ html[data-tema="ambar"]{--critico-fondo:#FFF3E5;--critico-barra:#93421D}
     height: 100vh !important;
     margin: 0 !important;
     aspect-ratio: auto !important;
+    border: 0 !important;
     border-radius: 0 !important;
     box-shadow: none !important;
     background: #000 !important;
@@ -814,7 +824,7 @@ html[data-tema="ambar"]{--critico-fondo:#FFF3E5;--critico-barra:#93421D}
   function bloqueVideoYoutube(idYoutube) {
     return `
       <div class="video-embebido" data-yt="${idYoutube}" onclick="reproducirVideo(this)"
-        style="background-image:url('https://img.youtube.com/vi/${idYoutube}/maxresdefault.jpg')">
+        style="--miniatura:url('https://img.youtube.com/vi/${idYoutube}/maxresdefault.jpg')">
         <svg class="btn-play-video" viewBox="0 0 72 52" aria-label="Reproducir">
           <rect width="72" height="52" rx="14" fill="#E8112D"></rect>
           <polygon points="29,14 29,38 50,26" fill="#fff"></polygon>
@@ -980,7 +990,8 @@ html[data-tema="ambar"]{--critico-fondo:#FFF3E5;--critico-barra:#93421D}
     const estilo = getComputedStyle(main);
     const anchoUtil = main.clientWidth - parseFloat(estilo.paddingLeft) - parseFloat(estilo.paddingRight);
     const reservado = ALTO_FRANJA + AIRE_VIDEO;
-    const alto = main.clientHeight - arriba - reservado;
+    const borde = video.offsetHeight - video.clientHeight;   // el borde dorado suma por fuera de la imagen
+    const alto = main.clientHeight - arriba - reservado - borde;
     const ancho = Math.max(120, Math.min(anchoUtil, alto * 9 / 16));
     video.style.maxWidth = ancho + 'px';
     video.style.marginBottom = reservado + 'px';
