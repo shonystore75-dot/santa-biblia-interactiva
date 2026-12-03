@@ -27,6 +27,8 @@
   --oro-sombra: rgba(0,0,0,0.35);
   --btn-nav-bg: rgba(255,255,255,0.12);
   --btn-nav-borde: rgba(214,172,85,0.5);
+  --halo-sub: #041315;
+  --color-sub: #F0D27A;
   --principal-rgb: 18,97,106;
   --texto-rgb: 24,74,81;
   --acento-rgb: 214,172,85;
@@ -91,6 +93,8 @@
   --oro-sombra: rgba(0,0,0,0.35);
   --btn-nav-bg: rgba(255,255,255,0.12);
   --btn-nav-borde: rgba(214,168,78,0.5);
+  --halo-sub: #030910;
+  --color-sub: #F0D27A;
   --principal-rgb: 16,47,80;
   --texto-rgb: 23,43,71;
   --acento-rgb: 214,168,78;
@@ -157,6 +161,8 @@
   --oro-sombra: rgba(0,0,0,0.35);
   --btn-nav-bg: rgba(255,255,255,0.12);
   --btn-nav-borde: rgba(213,163,72,0.5);
+  --halo-sub: #140609;
+  --color-sub: #F0D27A;
   --principal-rgb: 100,29,43;
   --texto-rgb: 86,32,43;
   --acento-rgb: 213,163,72;
@@ -221,6 +227,8 @@
   --oro-sombra: rgba(0,0,0,0.35);
   --btn-nav-bg: rgba(255,255,255,0.12);
   --btn-nav-borde: rgba(217,166,44,0.5);
+  --halo-sub: #0B0E02;
+  --color-sub: #F0D27A;
   --principal-rgb: 53,70,9;
   --texto-rgb: 32,40,21;
   --acento-rgb: 217,166,44;
@@ -285,6 +293,8 @@
   --oro-sombra: rgba(0,0,0,0.35);
   --btn-nav-bg: rgba(255,255,255,0.12);
   --btn-nav-borde: rgba(212,166,80,0.5);
+  --halo-sub: #0E0906;
+  --color-sub: #F0D27A;
   --principal-rgb: 72,43,29;
   --texto-rgb: 57,36,25;
   --acento-rgb: 212,166,80;
@@ -349,6 +359,8 @@
   --oro-sombra: rgba(0,0,0,0.35);
   --btn-nav-bg: rgba(255,255,255,0.12);
   --btn-nav-borde: rgba(215,173,88,0.5);
+  --halo-sub: #0F0A13;
+  --color-sub: #F0D27A;
   --principal-rgb: 73,50,95;
   --texto-rgb: 73,50,95;
   --acento-rgb: 215,173,88;
@@ -412,6 +424,8 @@
   --oro-sombra: rgba(0,0,0,0.35);
   --btn-nav-bg: rgba(255,255,255,0.12);
   --btn-nav-borde: rgba(214,172,85,0.5);
+  --halo-sub: #041315;
+  --color-sub: #F0D27A;
   --principal-rgb: 18,97,106;
   --texto-rgb: 24,74,81;
   --acento-rgb: 214,172,85;
@@ -476,6 +490,8 @@
   --oro-sombra: rgba(0,0,0,0.35);
   --btn-nav-bg: rgba(255,255,255,0.10);
   --btn-nav-borde: rgba(213,172,96,0.5);
+  --halo-sub: #06080B;
+  --color-sub: #F0D27A;
   --principal-rgb: 213,172,96;
   --texto-rgb: 245,240,229;
   --acento-rgb: 213,172,96;
@@ -539,6 +555,8 @@
   --oro-sombra: rgba(122,74,31,0.45);
   --btn-nav-bg: rgba(89,57,45,0.08);
   --btn-nav-borde: rgba(169,104,53,0.55);
+  --halo-sub: #F9F4EA;
+  --color-sub: #7A4A22;
   --principal-rgb: 89,57,45;
   --texto-rgb: 89,57,45;
   --acento-rgb: 169,104,53;
@@ -602,6 +620,8 @@
   --oro-sombra: rgba(0,0,0,0.35);
   --btn-nav-bg: rgba(255,255,255,0.12);
   --btn-nav-borde: rgba(215,160,68,0.5);
+  --halo-sub: #1D0D06;
+  --color-sub: #F0D27A;
   --principal-rgb: 147,66,29;
   --texto-rgb: 113,57,31;
   --acento-rgb: 215,160,68;
@@ -681,11 +701,12 @@ nav .item { -webkit-tap-highlight-color: transparent; }   /* sin el recuadro azu
 
 /* Iconos de la barra inferior: dibujo recoloreado (dorado metalico; bronce en Marfil) en ::after, sobre una placa redondeada en ::before.
    El dibujo va SIEMPRE nitido (solo una sombra oscura corta, igual en todas las pestanas): la activa se distingue por la placa y la etiqueta.
-   --icono-caja es el alto que ocupa en la barra (la barra mide lo mismo: relleno superior + caja + margen = 42px) y --icono-lienzo el lado
+   --icono-caja es el alto que ocupa en la barra (la barra mide lo mismo: relleno superior + caja + margen = --nav-relleno + caja + hueco) y --icono-lienzo el lado
    del archivo de 192px, cuyo dibujo ocupa 119/192 del alto. La placa se activa con html[data-marco="si"] (variable MARCO_BARRA en temas.js). */
 :root { --icono-caja: 33px; --icono-ancho: 48px; --icono-hueco: 2px; --icono-lienzo: 46.7px; }          /* sin placa: dibujo de 29px de alto */
-:root[data-marco="si"] { --icono-caja: 36px; --icono-ancho: 54px; --icono-lienzo: 45.2px; }                /* placa de 54x36, dibujo de 28px, a 4px de la linea */
-:root nav { padding-top: calc(42px - var(--icono-caja) - var(--icono-hueco)); }
+:root { --nav-relleno: 4px; }
+:root[data-marco="si"] { --icono-caja: 44px; --icono-ancho: 62px; --icono-lienzo: 50px; }                /* placa de 62x44, dibujo de 50px (como Tierra); la barra mide 8px mas que con la de 54x36 */
+:root nav { padding-top: var(--nav-relleno); }
 :root .icono-nav { position: relative; width: var(--icono-ancho); height: var(--icono-caja); margin: 0 auto var(--icono-hueco); }
 :root .icono-nav::after { content: ''; position: absolute; left: 50%; top: 50%; width: var(--icono-lienzo); height: var(--icono-lienzo); transform: translate(-50%, -50%); background: center / 100% 100% no-repeat; pointer-events: none; filter: drop-shadow(0 1px 1px var(--oro-sombra)); }
 /* placa: como los botones redondos del encabezado; las inactivas con borde tenue y fondo algo apagado */
@@ -755,6 +776,19 @@ nav .item { -webkit-tap-highlight-color: transparent; }   /* sin el recuadro azu
 /* ===== Titulo del encabezado (con su subtitulo): sube lo mismo en todas las paletas (TITULO_SUBIR en generar-temas.py).
    Los titulos que no caben en su columna (temas.js les pone .titulo-ancho) se quedan en una linea y pasan POR ENCIMA de los botones de buscar y A-/A+ ===== */
 :root header:not(.hero) > div:has(> #titulo-header) { position: relative; top: -18px; --subir-extra: 3px; min-width: 0; }
+/* ===== Botones del encabezado (flecha de retroceso y menu): posicion unica para las 9 paletas (BTN_* en generar-temas.py) =====
+   --btn-top es la altura del menu de Inicio: 2vh mas lo que la camara obliga a bajar. En las pantallas interiores los botones siguen dentro del encabezado
+   (align-self + margen negativo: no cambian su altura ni el hueco del titulo) pero a esa altura fija, sin depender de lo alto que sea el encabezado. */
+:root { --btn-menu: 43px; --btn-atras: 38px; --btn-borde-x: 5vw;
+  --btn-top: calc(2vh + max(0px, calc(env(safe-area-inset-top) - 4px - 1.5vh)));
+  --btn-arriba-encabezado: calc(2.2vh + env(safe-area-inset-top)); }   /* relleno superior del encabezado de las pantallas interiores */
+:root header:not(.hero) .btn-menu { width: var(--btn-menu); height: var(--btn-menu); align-self: flex-start; margin-top: calc(var(--btn-top) - var(--btn-arriba-encabezado)); }
+:root header:not(.hero) .btn-atras { width: var(--btn-atras); height: var(--btn-atras); align-self: flex-start;
+  margin-top: calc(var(--btn-top) + (var(--btn-menu) - var(--btn-atras)) / 2 - var(--btn-arriba-encabezado)); }
+:root header:not(.hero) { padding-left: var(--btn-borde-x); padding-right: var(--btn-borde-x); }
+/* Subtitulo del encabezado (Leer y demas): peso 500 y un halo fuerte y apilado del color de la barra (--halo-sub; Marfil ademas oscurece el color, --color-sub), para que se lea sobre la textura o el dibujo (Tierra conserva su sombra) */
+:root header:not(.hero) #subtitulo-header { font-weight: 500; color: var(--color-sub);
+  text-shadow: 0 0 1px var(--halo-sub), 0 0 2px var(--halo-sub), 0 0 3px var(--halo-sub), 0 0 4px var(--halo-sub), 0 0 5px var(--halo-sub), 0 0 6px var(--halo-sub), 0 0 8px var(--halo-sub), 0 0 10px var(--halo-sub), 0 0 14px var(--halo-sub); }
 :root header:not(.hero) #titulo-header.titulo-ancho { white-space: nowrap; width: max-content; position: relative; }
 
 /* ===== Numeros de versiculo (todas las paletas): letra serif de la app en negrita, sobre la linea, con subrayado dorado fino ===== */
@@ -858,6 +892,7 @@ nav .item { -webkit-tap-highlight-color: transparent; }   /* sin el recuadro azu
 :root[data-tema="tierra"] header:not(.hero) #titulo-header { text-shadow: 0 1px 2px rgba(24,10,2,1), 0 0 3px rgba(24,10,2,1), 0 0 7px rgba(24,10,2,0.90); }
 :root[data-tema="tierra"] header:not(.hero) #subtitulo-header { color: #FFE6A3; text-shadow: 0 1px 2px rgba(0,0,0,0.90), 0 0 2px rgba(24,10,2,1), 0 0 3px rgba(24,10,2,1), 0 0 7px rgba(24,10,2,0.90); }
 /* ===== Tierra bíblica: franja inferior: una sola piedra hasta el borde de la pantalla y marco dorado alrededor de la barra ===== */
+:root[data-tema="tierra"] { --icono-caja: 36px; --icono-ancho: 54px; }   /* Tierra no cambia: icono de 50px sin placa */
 :root[data-tema="tierra"] nav { background: transparent; border: 0; padding-top: 7px; padding-left: 8px; padding-right: 8px; isolation: isolate; }
 :root[data-tema="tierra"] nav::before { top: 1px; z-index: -3; border-radius: 26px 26px 0 0; background-color: var(--nav);
   /* un velo calido hacia abajo para que los botones blancos de Android se lean sobre las piedras claras */

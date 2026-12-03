@@ -78,7 +78,10 @@
       if (t.getBoundingClientRect().width <= columna + 0.5) { t.classList.remove('titulo-ancho'); return; }
       var base = parseFloat(getComputedStyle(t).fontSize);
       var libre = menu.getBoundingClientRect().left - 6 - t.getBoundingClientRect().left, ancho = t.getBoundingClientRect().width;
-      if (ancho > libre) t.style.fontSize = Math.max(13, Math.floor(base * libre / ancho * 10) / 10) + 'px';
+      // 'base' es la letra YA ampliada por el telefono (zoom de texto de Android, p. ej. 1,16): al asignarla como px se ampliaria otra vez,
+      // asi que se divide por ese factor (se mide con una letra de prueba de 100px)
+      t.style.fontSize = '100px'; var zoom = (parseFloat(getComputedStyle(t).fontSize) / 100) || 1; t.style.fontSize = '';
+      if (ancho > libre) t.style.fontSize = (Math.max(13, Math.floor(base * libre / ancho * 10) / 10) / zoom) + 'px';
       var r = t.getBoundingClientRect(), h = herramientas.getBoundingClientRect(), letra = parseFloat(getComputedStyle(t).fontSize);
       // --subir-extra: lo que la paleta sube de mas tambien los titulos largos; con tilde la mitad, para no entrar en la barra de estado
       var extra = parseFloat(getComputedStyle(bloque).getPropertyValue('--subir-extra')) || 0;

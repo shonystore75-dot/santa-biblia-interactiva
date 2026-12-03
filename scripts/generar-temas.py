@@ -25,6 +25,10 @@ PALETA_POR_DEFECTO='turquesa'
 # Titulo y subtitulo del encabezado: UN SOLO ajuste para las 9 paletas (no repetirlo paleta por paleta).
 TITULO_SUBIR=18    # px que sube el bloque titulo/subtitulo
 TITULO_EXTRA=3     # px que los titulos largos pueden subir ademas, junto a los botones (temas.js usa la mitad si llevan tilde)
+# Botones del encabezado (flecha y menu): UNA sola posicion y tamano para las 9 paletas y todas las pantallas (2026-12-02).
+BTN_MENU=43        # px, lado del menu hamburguesa (Inicio incluido)
+BTN_ATRAS=38       # px, lado de la flecha de retroceso (queda centrada con el menu)
+BTN_BORDE_X='5vw'  # margen lateral de ambos botones
 # Excepciones SOLO donde el dibujo del encabezado lo exija; cada una se documenta en PROJECT_STATUS.md. Claves: titulo_subir, titulo_extra
 TITULO_EXCEPCIONES={
 # (hoy ninguna)
@@ -176,6 +180,22 @@ def derivar(n):
         d['sobre_acento']=hasta(x if L(x)<0.5 else f,'#000000' if L(x)<0.5 else '#FFFFFF',[d['acento_btn']],4.6)
     return d
 
+def reglas_botones():
+    """flecha y menu del encabezado: misma altura fija (la del menu de Inicio, bajo la camara), mismo margen y tamano en todas las paletas"""
+    return '''/* ===== Botones del encabezado (flecha de retroceso y menu): posicion unica para las 9 paletas (BTN_* en generar-temas.py) =====
+   --btn-top es la altura del menu de Inicio: 2vh mas lo que la camara obliga a bajar. En las pantallas interiores los botones siguen dentro del encabezado
+   (align-self + margen negativo: no cambian su altura ni el hueco del titulo) pero a esa altura fija, sin depender de lo alto que sea el encabezado. */
+:root { --btn-menu: %dpx; --btn-atras: %dpx; --btn-borde-x: %s;
+  --btn-top: calc(2vh + max(0px, calc(env(safe-area-inset-top) - 4px - 1.5vh)));
+  --btn-arriba-encabezado: calc(2.2vh + env(safe-area-inset-top)); }   /* relleno superior del encabezado de las pantallas interiores */
+:root header:not(.hero) .btn-menu { width: var(--btn-menu); height: var(--btn-menu); align-self: flex-start; margin-top: calc(var(--btn-top) - var(--btn-arriba-encabezado)); }
+:root header:not(.hero) .btn-atras { width: var(--btn-atras); height: var(--btn-atras); align-self: flex-start;
+  margin-top: calc(var(--btn-top) + (var(--btn-menu) - var(--btn-atras)) / 2 - var(--btn-arriba-encabezado)); }
+:root header:not(.hero) { padding-left: var(--btn-borde-x); padding-right: var(--btn-borde-x); }
+/* Subtitulo del encabezado (Leer y demas): peso 500 y un halo fuerte y apilado del color de la barra (--halo-sub; Marfil ademas oscurece el color, --color-sub), para que se lea sobre la textura o el dibujo (Tierra conserva su sombra) */
+:root header:not(.hero) #subtitulo-header { font-weight: 500; color: var(--color-sub);
+  text-shadow: 0 0 1px var(--halo-sub), 0 0 2px var(--halo-sub), 0 0 3px var(--halo-sub), 0 0 4px var(--halo-sub), 0 0 5px var(--halo-sub), 0 0 6px var(--halo-sub), 0 0 8px var(--halo-sub), 0 0 10px var(--halo-sub), 0 0 14px var(--halo-sub); }
+''' % (BTN_MENU,BTN_ATRAS,BTN_BORDE_X)
 def reglas_titulo():
     """posicion del titulo del encabezado: la regla compartida y, despues, las excepciones por paleta"""
     o=['''/* ===== Titulo del encabezado (con su subtitulo): sube lo mismo en todas las paletas (TITULO_SUBIR en generar-temas.py).
@@ -196,7 +216,7 @@ def css():
            ('sobre-nav',d['sobre_nav']),('sobre-nav-suave',d['sobre_nav_suave']),('acento-nav',d['acento_nav']),('icono-nav',d['icono_nav']),
            ('principal',d['principal']),('sobre-principal',d['sobre_principal']),('cita',d['cita']),
            ('oscuro',d['oscuro']),('sobre-oscuro',d['sobre_oscuro']),('sobre-acento',d['sobre_acento']),('acento-btn',d['acento_btn']),('oro-linea',d['oro_linea']),('oro-borde',d['oro_borde']),('oro-marco',d['oro_marco']),('oro-marco-linea',d['oro_marco_linea']),('oro-icono',d['icono_nav']),('oro-brillo',d['oro_brillo']),('oro-radio',d['oro_radio']),('oro-sombra',d['oro_sombra']),
-           ('btn-nav-bg',d['btn_nav_bg']),('btn-nav-borde',d['btn_nav_borde']),
+           ('btn-nav-bg',d['btn_nav_bg']),('btn-nav-borde',d['btn_nav_borde']),('halo-sub',mix(d['nav'],'#000000',0.80) if L(d['nav'])<0.5 else mix(d['nav'],'#FFFFFF',0.55)),('color-sub','#7A4A22' if marfil else d['acento_nav']),
            ('principal-rgb',triple(d['principal'])),('texto-rgb',triple(d['texto'])),('acento-rgb',triple(d['acento'])),('hero-rgb',triple(d['hero'])),
            ('titulo-rollo','#3B2A1C' if n=='nocturna' else (d['texto'] if (marfil or azul) else d['nav'])),
            ('tarjeta-rgb',triple(d['tarjeta'])),('sombra-rgb','0,0,0' if n in ('nocturna','azul') else triple(d['texto'])),
@@ -290,11 +310,12 @@ nav .item { -webkit-tap-highlight-color: transparent; }   /* sin el recuadro azu
 
 /* Iconos de la barra inferior: dibujo recoloreado (dorado metalico; bronce en Marfil) en ::after, sobre una placa redondeada en ::before.
    El dibujo va SIEMPRE nitido (solo una sombra oscura corta, igual en todas las pestanas): la activa se distingue por la placa y la etiqueta.
-   --icono-caja es el alto que ocupa en la barra (la barra mide lo mismo: relleno superior + caja + margen = 42px) y --icono-lienzo el lado
+   --icono-caja es el alto que ocupa en la barra (la barra mide lo mismo: relleno superior + caja + margen = --nav-relleno + caja + hueco) y --icono-lienzo el lado
    del archivo de 192px, cuyo dibujo ocupa 119/192 del alto. La placa se activa con html[data-marco="si"] (variable MARCO_BARRA en temas.js). */
 :root { --icono-caja: 33px; --icono-ancho: 48px; --icono-hueco: 2px; --icono-lienzo: 46.7px; }          /* sin placa: dibujo de 29px de alto */
-:root[data-marco="si"] { --icono-caja: 36px; --icono-ancho: 54px; --icono-lienzo: 45.2px; }                /* placa de 54x36, dibujo de 28px, a 4px de la linea */
-:root nav { padding-top: calc(42px - var(--icono-caja) - var(--icono-hueco)); }
+:root { --nav-relleno: 4px; }
+:root[data-marco="si"] { --icono-caja: 44px; --icono-ancho: 62px; --icono-lienzo: 50px; }                /* placa de 62x44, dibujo de 50px (como Tierra); la barra mide 8px mas que con la de 54x36 */
+:root nav { padding-top: var(--nav-relleno); }
 :root .icono-nav { position: relative; width: var(--icono-ancho); height: var(--icono-caja); margin: 0 auto var(--icono-hueco); }
 :root .icono-nav::after { content: ''; position: absolute; left: 50%; top: 50%; width: var(--icono-lienzo); height: var(--icono-lienzo); transform: translate(-50%, -50%); background: center / 100% 100% no-repeat; pointer-events: none; filter: drop-shadow(0 1px 1px var(--oro-sombra)); }
 /* placa: como los botones redondos del encabezado; las inactivas con borde tenue y fondo algo apagado */
@@ -363,6 +384,7 @@ nav .item { -webkit-tap-highlight-color: transparent; }   /* sin el recuadro azu
 
 """)
     o.append(reglas_titulo())
+    o.append(reglas_botones())
     o.append(""":root header:not(.hero) #titulo-header.titulo-ancho { white-space: nowrap; width: max-content; position: relative; }
 
 /* ===== Numeros de versiculo (todas las paletas): letra serif de la app en negrita, sobre la linea, con subrayado dorado fino ===== */
@@ -438,6 +460,7 @@ nav .item { -webkit-tap-highlight-color: transparent; }   /* sin el recuadro azu
 # Franja inferior de una sola superficie de piedra (barra de la app + zona de Android) con la barra enmarcada en oro.
 # Capas dentro de nav: ::before piedra (-3), ::after marco (-2), separadores y luz de la pestana activa (-1).
 FRANJA="""/* ===== %(nombre)s: franja inferior: una sola piedra hasta el borde de la pantalla y marco dorado alrededor de la barra ===== */
+:root[data-tema="%(nn)s"] { --icono-caja: 36px; --icono-ancho: 54px; }   /* Tierra no cambia: icono de 50px sin placa */
 :root[data-tema="%(nn)s"] nav { background: transparent; border: 0; padding-top: 7px; padding-left: 8px; padding-right: 8px; isolation: isolate; }
 :root[data-tema="%(nn)s"] nav::before { top: 1px; z-index: -3; border-radius: 26px 26px 0 0; background-color: var(--nav);
   /* un velo calido hacia abajo para que los botones blancos de Android se lean sobre las piedras claras */
