@@ -1,4 +1,4 @@
-// Prueba aislada de "Pregúntale al Pastor" con Gemini (nivel gratuito).
+// Prueba aislada de "Pregúntale al Escriba" con Gemini (nivel gratuito).
 // Uso: node pregunta.js [números de pregunta]
 // El modelo SOLO clasifica la pregunta (tipo, tema_debatido, frase inicial de una lista cerrada).
 // La respuesta la arma la app con el texto exacto de sus archivos.

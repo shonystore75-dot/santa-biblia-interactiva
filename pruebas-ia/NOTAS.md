@@ -1,4 +1,4 @@
-# Pregúntale al Pastor — prueba aislada (Gemini)
+# Pregúntale al Escriba — prueba aislada (Gemini)
 
 Prototipo en `pregunta.js`. No forma parte de la app: no entra en build, sync ni instalación.
 Uso: `node pregunta.js [números de pregunta]`; `REP=3 node pregunta.js 2 4` repite solo la clasificación. La clave va en `pruebas-ia/.env` (ignorado por git; ver `.env.ejemplo`).
