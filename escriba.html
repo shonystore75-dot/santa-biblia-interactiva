@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<style id="critico">/* generado por scripts/generar-temas.py */
+html{--critico-fondo:#EFF7F5;--critico-barra:#12616A;background:var(--critico-barra)}
+html[data-tema="azul"]{--critico-fondo:#F7F5F0;--critico-barra:#102F50}
+html[data-tema="borgona"]{--critico-fondo:#FAF3EB;--critico-barra:#641D2B}
+html[data-tema="olivo"]{--critico-fondo:#FEF1D6;--critico-barra:#354609}
+html[data-tema="tierra"]{--critico-fondo:#FAF1E3;--critico-barra:#482B1D}
+html[data-tema="purpura"]{--critico-fondo:#F6F2F8;--critico-barra:#49325F}
+html[data-tema="turquesa"]{--critico-fondo:#EFF7F5;--critico-barra:#12616A}
+html[data-tema="nocturna"]{--critico-fondo:#18212D;--critico-barra:#202A38}
+html[data-tema="marfil"]{--critico-fondo:#FCF8EF;--critico-barra:#F2E7D1}
+html[data-tema="ambar"]{--critico-fondo:#FFF3E5;--critico-barra:#93421D}
+.phone{background:var(--critico-fondo)}:where(header:not(.hero)),nav{background:var(--critico-barra)}
+</style>
+<script src="temas.js"></script>
+<link rel="stylesheet" href="temas.css">
+<style>
+  /* Fondo oscuro desde el primer fotograma, en un bloque aparte: el de abajo lleva un @import de fuentes y sus reglas esperan a que este resuelva */
+  :root { --escriba-fondo: color-mix(in srgb, var(--principal) 14%, #020304); }
+  html, body, :root .phone { background: var(--escriba-fondo); }
+</style>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Pregúntale al Escriba · Santa Biblia 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+
+  /* Pantalla oscura en todas las paletas: casi negro con un leve tinte del color de la paleta, para que combine con la capa oscura del video.
+     Los dorados (marco, botones, titulo) salen de las variables de cada paleta. */
+  :root { --escriba-fondo: color-mix(in srgb, var(--principal) 14%, #020304); }
+  html { background: var(--escriba-fondo); }
+
+  body {
+    background: var(--escriba-fondo);
+    font-family: 'Source Serif 4', serif;
+    display: flex;
+    justify-content: center;
+    -webkit-user-select: none; user-select: none;
+  }
+
+  /* mas especifico que temas.css (que pinta textura clara en .phone) */
+  :root .phone {
+    width: 100%;
+    max-width: 480px;
+    height: 100vh;
+    height: 100dvh;
+    background: var(--escriba-fondo);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  :root .phone::before { display: none; }
+
+  @media (min-width: 500px) {
+    html, body { height: auto; }
+    body { padding: 24px 0; }
+    :root .phone {
+      height: 760px;
+      border-radius: 30px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.5), 0 0 0 3px var(--oro-borde);
+    }
+  }
+
+  /* Barra superior: titulo a la izquierda, musica y X a la derecha. Respeta la barra de estado. */
+  .barra {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: calc(1.2vh + env(safe-area-inset-top)) max(4.5vw, 14px) 0;
+  }
+
+  /* Titulo en su propia fila, centrado y completo */
+  .titulo {
+    flex: 0 0 auto;
+    padding: 0.6vh max(4.5vw, 14px) 1vh;
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: clamp(15px, 2.6vh, 19px);
+    line-height: 1.15;
+    color: var(--oro-icono);
+    text-shadow: 0 1px 6px rgba(0,0,0,0.7);
+    white-space: nowrap;
+  }
+  :root[data-tema="marfil"] .titulo, :root[data-tema="ambar"] .titulo { color: #F0D27A; }
+
+  .btn-redondo {
+    flex: 0 0 auto;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid var(--oro-borde);
+    color: #F0D27A;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn-redondo:active { background: rgba(255,255,255,0.18); }
+  .btn-redondo svg { width: 20px; height: 20px; }
+  /* musica silenciada: icono atenuado */
+  #btn-musica.silenciada { color: rgba(240,210,122,0.55); border-color: rgba(255,255,255,0.25); }
+  #btn-musica .ico-off { display: none; }
+  #btn-musica.silenciada .ico-on { display: none; }
+  #btn-musica.silenciada .ico-off { display: block; }
+
+  /* Escenario: el recuadro 9:16 ocupa el mayor ancho posible sin deformarse ni salirse del alto disponible */
+  .escenario {
+    flex: 1 1 auto;
+    min-height: 0;
+    container-type: size;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 max(4.5vw, 14px);
+  }
+
+  .marco-video {
+    /* contenedor = escenario sin su relleno lateral; el ancho es el menor entre el disponible y el que permite el alto (9:16) */
+    --disp-ancho: calc(100cqw - 2 * max(4.5vw, 14px));
+    width: min(var(--disp-ancho), calc(100cqh * 9 / 16));
+    aspect-ratio: 9 / 16;
+    position: relative;
+    box-sizing: border-box;
+    /* mismo marco dorado que el de los videos de Historias: borde de --oro-marco con linea exterior */
+    border: var(--oro-linea-px) solid transparent;
+    border-radius: calc(6px + var(--oro-linea-px)) calc(22px + var(--oro-linea-px));
+    overflow: hidden;
+    box-shadow: 0 0 0 var(--oro-marco-linea-px) var(--oro-marco-linea), 0 10px 28px rgba(0,0,0,0.6);
+    /* portada (primer fotograma del video) sobre el fondo oscuro de la ventana; el video aparece encima con un fundido */
+    background:
+      url('assets/escriba/escriba_portada.jpg') center / cover no-repeat padding-box,
+      linear-gradient(var(--escriba-fondo), var(--escriba-fondo)) padding-box,
+      var(--oro-marco) border-box;
+  }
+
+  .marco-video video {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    background: transparent;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 200ms ease-out;
+  }
+  .marco-video video.listo { opacity: 1; }
+
+  /* Zona inferior: espacio reservado para el subtitulo (despues, lo que diga el Escriba) y el boton de microfono */
+  .zona-inferior {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2vh;
+    padding: 1.2vh max(4.5vw, 14px) max(2.2vh, calc(env(safe-area-inset-bottom) + 6px));
+  }
+
+  .subtitulo {
+    width: 100%;
+    min-height: 2.8em;           /* se reserva el sitio aunque este vacio, para que nada salte despues */
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    font-size: clamp(13px, 2.2vh, 16px);
+    line-height: 1.4;
+    color: #F3E9D2;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+  }
+
+  .btn-mic {
+    width: clamp(56px, 8.5vh, 68px);
+    height: clamp(56px, 8.5vh, 68px);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--principal), var(--principal-2));
+    border: 2px solid var(--oro-borde);
+    color: var(--sobre-principal);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.5), var(--brillo-boton);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn-mic svg { width: 46%; height: 46%; }
+  .btn-mic:disabled { opacity: 0.45; cursor: default; }
+  /* Marfil: --principal es marron oscuro; sobre fondo negro se mantiene legible por el borde dorado y el icono blanco */
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="barra">
+    <button class="btn-redondo" id="btn-musica" type="button" aria-label="Silenciar música" aria-pressed="false">
+      <svg class="ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg>
+      <svg class="ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><line x1="22" y1="9" x2="16" y2="15"></line><line x1="16" y1="9" x2="22" y2="15"></line></svg>
+    </button>
+    <button class="btn-redondo" id="btn-cerrar" type="button" aria-label="Cerrar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+    </button>
+  </div>
+  <div class="titulo">Pregúntale al Escriba</div>
+
+  <div class="escenario">
+    <div class="marco-video">
+      <video id="video-escriba" src="assets/escriba/escriba_video_loop_v3.mp4" autoplay muted loop playsinline preload="auto" poster="assets/escriba/escriba_portada.jpg" disablepictureinpicture disableremoteplayback></video>
+    </div>
+  </div>
+
+  <div class="zona-inferior">
+    <div class="subtitulo" id="subtitulo" aria-live="polite"></div>
+    <button class="btn-mic" id="btn-mic" type="button" disabled aria-label="Hablar con el Escriba (próximamente)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><line x1="12" y1="18" x2="12" y2="22"></line><line x1="8" y1="22" x2="16" y2="22"></line></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+(function () {
+  // La parte nativa mantiene la pantalla anterior hasta que esta avise: se espera (dentro del limite de temas.js) a que la portada este decodificada
+  (function () { const img = new Image(); img.src = 'assets/escriba/escriba_portada.jpg'; window.esperaPantalla = img.decode ? img.decode().catch(() => {}) : null; })();
+
+  const video = document.getElementById('video-escriba');
+  const btnMusica = document.getElementById('btn-musica');
+  const btnCerrar = document.getElementById('btn-cerrar');
+
+  // Sobre fondo oscuro, los iconos de la barra de navegacion del sistema deben ser claros en todas las paletas (Marfil los pone oscuros)
+  document.addEventListener('DOMContentLoaded', () => {
+    try { if (window.AndroidTema && window.AndroidTema.barraNavegacionClara) window.AndroidTema.barraNavegacionClara(false); } catch (e) {}
+  });
+
+  // ---- Video: bucle, silenciado, automatico ----
+  video.muted = true;
+  function reproducirVideo() { const p = video.play(); if (p && p.catch) p.catch(() => {}); }
+  reproducirVideo();
+  // El video se muestra (fundido de 200 ms) cuando ya esta reproduciendo; hasta entonces se ve la portada del recuadro
+  if (!video.paused && video.readyState >= 3) video.classList.add('listo');
+  video.addEventListener('playing', () => video.classList.add('listo'), { once: true });
+
+  // ---- Musica de fondo: bucle, volumen suave (30 %) ----
+  const musica = new Audio('assets/escriba/escriba_musica_loop_v3.m4a');
+  musica.loop = true;
+  musica.volume = 0.3;
+  musica.preload = 'auto';
+
+  let silenciada = false;
+  try { silenciada = localStorage.getItem('escribaMusicaSilenciada') === '1'; } catch (e) {}
+  let enSegundoPlano = false;
+  let esperandoToque = false;
+
+  function pintarBotonMusica() {
+    btnMusica.classList.toggle('silenciada', silenciada);
+    btnMusica.setAttribute('aria-pressed', silenciada ? 'true' : 'false');
+    btnMusica.setAttribute('aria-label', silenciada ? 'Activar música' : 'Silenciar música');
+  }
+
+  function iniciarMusica() {
+    if (silenciada || enSegundoPlano) return;
+    const p = musica.play();
+    if (p && p.catch) p.catch(() => {
+      // Si el sistema exige un toque antes de sonar, empieza con el primero
+      if (esperandoToque) return;
+      esperandoToque = true;
+      document.addEventListener('pointerdown', function unaVez() {
+        document.removeEventListener('pointerdown', unaVez, true);
+        esperandoToque = false;
+        iniciarMusica();
+      }, true);
+    });
+  }
+
+  function pausarTodo() {
+    enSegundoPlano = true;
+    musica.pause();
+    video.pause();
+  }
+  function reanudarTodo() {
+    enSegundoPlano = false;
+    reproducirVideo();
+    iniciarMusica();
+  }
+
+  btnMusica.addEventListener('click', () => {
+    silenciada = !silenciada;
+    try { localStorage.setItem('escribaMusicaSilenciada', silenciada ? '1' : '0'); } catch (e) {}
+    pintarBotonMusica();
+    if (silenciada) musica.pause(); else iniciarMusica();
+  });
+  pintarBotonMusica();
+  iniciarMusica();
+
+  // ---- Pausa al salir o al pasar a segundo plano; se reanuda al volver ----
+  document.addEventListener('visibilitychange', () => { document.hidden ? pausarTodo() : reanudarTodo(); });
+  window.addEventListener('pagehide', pausarTodo);
+  window.addEventListener('pageshow', (e) => { if (e.persisted) reanudarTodo(); });
+
+  const cap = window.Capacitor;
+  if (cap && cap.isNativePlatform && cap.isNativePlatform() && cap.Plugins && cap.Plugins.App) {
+    cap.Plugins.App.addListener('appStateChange', (estado) => { estado.isActive ? reanudarTodo() : pausarTodo(); });
+    // Boton fisico de retroceder: igual que la X
+    cap.Plugins.App.addListener('backButton', () => { btnCerrar.click(); });
+  }
+
+  // ---- Cerrar ----
+  btnCerrar.addEventListener('click', () => {
+    pausarTodo();
+    window.location.href = 'index.html';
+  });
+})();
+</script>
+</body>
+</html>
