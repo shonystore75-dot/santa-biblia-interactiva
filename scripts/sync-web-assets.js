@@ -11,7 +11,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const DEST = path.join(ROOT, 'www');
 
-const EXCLUDE_DIRS = new Set(['node_modules', 'android', 'ios', '.git', '.github', 'www', 'scripts', 'resources', 'Claude outputs']);
+const EXCLUDE_DIRS = new Set(['node_modules', 'android', 'ios', '.git', '.github', 'www', 'scripts', 'resources', 'Claude outputs', 'pruebas-ia']);
 const EXCLUDE_FILES = new Set([
   'package.json',
   'package-lock.json',
@@ -36,3 +36,24 @@ for (const name of fs.readdirSync(ROOT)) {
 }
 
 console.log(`Copied ${copied} items to ${DEST}`);
+
+// Secrets and the AI prototype must never ship inside the app: fail loudly if a
+// .env file or anything inside a pruebas-ia folder is found in either place.
+const ANDROID_ASSETS = path.join(ROOT, 'android', 'app', 'src', 'main', 'assets', 'public');
+
+function findForbidden(dir, insidePruebas = false) {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const full = path.join(dir, entry.name);
+    const name = entry.name.toLowerCase();
+    if (entry.isDirectory()) return findForbidden(full, insidePruebas || name === 'pruebas-ia');
+    return insidePruebas || name === '.env' ? [path.relative(ROOT, full)] : [];
+  });
+}
+
+const forbidden = [DEST, ANDROID_ASSETS].flatMap((dir) => findForbidden(dir));
+if (forbidden.length) {
+  console.error('ERROR: these files must not be inside the app. Delete them before building:');
+  for (const file of forbidden) console.error('  ' + file);
+  process.exit(1);
+}

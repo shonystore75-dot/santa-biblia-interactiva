@@ -200,3 +200,12 @@ parir/herir confundido con subjuntivo).
    documentar la decisión aquí mismo si es una regla nueva o un cambio de
    criterio.
 
+
+---
+
+## Registro de revisión de textos (para la DNDA)
+
+### 2026-12-12 — Salmos 139:3 (`libro-sal.json`), aprobado por Diego
+- **Texto anterior:** «Mi senda y mi me acostarás rodeado, y estás impuesto en todos mis caminos.»
+- **Texto nuevo:** «Mi senda y mi reposo has rodeado, y conoces bien todos mis caminos.»
+- **Motivo:** daño de texto y expresiones antiguas poco claras.
