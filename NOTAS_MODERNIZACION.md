@@ -209,3 +209,42 @@ parir/herir confundido con subjuntivo).
 - **Texto anterior:** «Mi senda y mi me acostarás rodeado, y estás impuesto en todos mis caminos.»
 - **Texto nuevo:** «Mi senda y mi reposo has rodeado, y conoces bien todos mis caminos.»
 - **Motivo:** daño de texto y expresiones antiguas poco claras.
+
+### 2026-12-14 — Números 12:6 (`libro-nm.json`), aprobado por Diego
+- **Texto anterior:** «Y él les dijo: Oíd ahora mis palabras; si tengáis profeta de Jehová, le apareceré en visión, en sueños hablaré con él.»
+- **Texto nuevo:** «Y él les dijo: Oíd ahora mis palabras; si tenéis profeta de Jehová, le apareceré en visión, en sueños hablaré con él.»
+- **Motivo:** «si» + futuro de subjuntivo («si tuviereis», RV1909) había pasado a presente de subjuntivo; la regla de modernización pide presente de indicativo.
+
+### 2026-12-14 — Deuteronomio 22:20 (`libro-dt.json`), aprobado por Diego
+- **Texto anterior:** «Mas si este negocio fue verdad, que no se haya hallado virginidad en la doncella,»
+- **Texto nuevo:** «Mas si este negocio fue verdad, que no se ha hallado virginidad en la doncella,»
+- **Motivo:** después de «si… fue verdad que» se usa indicativo, no subjuntivo.
+
+### 2026-12-14 — 1 Samuel 1:11 (`libro-1s.json`), aprobado por Diego
+- **Texto anterior:** «E hizo voto, diciendo: Jehová de los ejércitos, si te dignares mirar la aflicción de tu sierva, y te acordares de mí, y no te olvidares de tu sierva, mas des a tu sierva un hijo varón, yo lo dedicaré a Jehová todos los días de su vida, y no subirá navaja sobre su cabeza.»
+- **Texto nuevo:** «E hizo voto, diciendo: Jehová de los ejércitos, si te dignares mirar la aflicción de tu sierva, y te acordares de mí, y no te olvidares de tu sierva, mas si dieres a tu sierva un hijo varón, yo lo dedicaré a Jehová todos los días de su vida, y no pasará navaja sobre su cabeza.»
+- **Motivo:** «mas des» no se entendía sin el «si»; «pasará navaja» es la forma clara de hoy.
+
+### Excepción: voto solemne (1 Samuel 1:11)
+En este voto se conserva el futuro de subjuntivo («si te dignares», «te acordares», «no te olvidares», «si dieres»). No modernizarlo en pasadas generales.
+
+### 2026-12-14 — Se dejan como están (decisión de Diego)
+Levítico 13:13, Levítico 14:21 y Ezequiel 18:14.
+
+### 2026-12-14 — 1 Reyes 8:27 (`libro-1r.json`), aprobado por Diego
+- **Texto anterior:** «Pero ¿es verdad que Dios haya de morar sobre la tierra? He aquí que los cielos, los cielos de los cielos, no te pueden contener; ¿cuánto menos esta casa que yo he edificado?»
+- **Texto nuevo:** «Pero ¿es verdad que Dios ha de morar sobre la tierra? He aquí que los cielos, los cielos de los cielos, no te pueden contener; ¿cuánto menos esta casa que yo he edificado?»
+- **Motivo:** después de «es verdad que» se usa indicativo.
+
+### 2026-12-14 — Jueces 13:5 (`libro-jc.json`), aprobado por Diego
+- **Texto anterior:** «Porque tú te harás embarazada, y darás a luz un hijo; y no subirá navaja sobre su cabeza, porque aquel niño será nazareo a Dios desde el vientre, y él comenzará a salvar a Israel de mano de los filisteos.»
+- **Texto nuevo:** «Porque tú te harás embarazada, y darás a luz un hijo; y no pasará navaja sobre su cabeza, porque aquel niño será nazareo a Dios desde el vientre, y él comenzará a salvar a Israel de mano de los filisteos.»
+- **Motivo:** unificar con Números 6:5 y 1 Samuel 1:11.
+
+### 2026-12-14 — Job 19:4 (`libro-job.json`), aprobado por Diego
+- **Texto anterior:** «Sea así que realmente haya yo errado, conmigo se quedará mi yerro.»
+- **Texto nuevo:** «Si es verdad que realmente he errado, conmigo se quedará mi yerro.»
+- **Motivo:** modernizar la fórmula arcaica; después de «si» se usa indicativo.
+
+### 2026-12-14 — Se dejan como están (decisión de Diego)
+Josué 22:28 y Jueces 16:17 (además de Levítico 13:13, Levítico 14:21 y Ezequiel 18:14).
