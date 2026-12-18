@@ -337,4 +337,4 @@ Valores compartidos en `scripts/generar-temas.py` (`LISTA_*`, `BTN_LECTURA`, `FI
 - **Nocturna:** la etiqueta «Versículo de hoy» lleva borde dorado (su fondo casi se confundía con la página).
 - **Listas, tope de escala 1,2:** con `escalaTexto` mayor, las listas se ven como en 1,2 para que las tarjetas no crezcan demasiado.
 - **Listas, sin guiones:** si una palabra larga no cabe, `temas.js` reduce la letra solo de ese texto (mínimo 11 px). No se parten palabras.
-- **Leer:** las cintas de separadores cuelgan debajo de la fila de botones (no del encabezado) mientras está visible.
+- **Leer:** la fila de botones forma parte del encabezado (un solo fondo); la línea dorada va al pie de la franja y las cintas cuelgan debajo de ella. La textura se calcula siempre con el alto con la fila abierta.

@@ -684,17 +684,16 @@
    (las reglas de cada pagina usan 'background' abreviado; aqui se sube la especificidad para que no la pisen) */
 :root .phone { isolation: isolate; background-color: var(--fondo); }
 :root header:not(.hero) { background: var(--nav-grad); background-color: var(--nav); border-bottom: var(--oro-linea-px) solid transparent; border-image: var(--oro-linea) 1; position: relative; z-index: var(--z-barra); isolation: var(--aislar-barra); }
-:root .fila-lectura { background: var(--nav-grad); background-color: var(--nav); isolation: var(--aislar-barra); }
 :root nav { background: var(--nav-grad); background-color: var(--nav); border-top: var(--oro-linea-px) solid transparent; border-image: var(--oro-linea) 1; position: relative; isolation: var(--aislar-barra); }
-:root .phone::before, :root header:not(.hero)::before, :root nav::before, :root .fila-lectura::before {
+:root .phone::before, :root header:not(.hero)::before, :root nav::before {
   content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-repeat: repeat;
 }
 :root .phone::before { display: var(--fondo-display); background-image: var(--textura-fondo); background-size: var(--tamano-fondo); background-repeat: var(--repeticion-fondo, repeat); background-position: var(--posicion-fondo, 0 0); opacity: var(--intensidad-fondo); }
-:root header:not(.hero)::before, :root nav::before, :root .fila-lectura::before { display: var(--barra-display); background-image: var(--textura-barra); background-size: var(--tamano-barra); background-repeat: var(--repeticion-barra); opacity: var(--intensidad-barra); }
-:root header:not(.hero)::before, :root .fila-lectura::before { background-position: var(--posicion-encabezado); }
+:root header:not(.hero)::before, :root nav::before { display: var(--barra-display); background-image: var(--textura-barra); background-size: var(--tamano-barra); background-repeat: var(--repeticion-barra); opacity: var(--intensidad-barra); }
+:root header:not(.hero)::before { background-position: var(--posicion-encabezado); }
 :root nav::before { background-position: var(--posicion-nav); }
 /* tinte + degradado vertical leve ENCIMA de la textura de la barra (solo Azul clasico) */
-:root header:not(.hero)::after, :root nav::after, :root .fila-lectura::after { content: ''; display: var(--tinte-display); position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--barra-tinte); }
+:root header:not(.hero)::after, :root nav::after { content: ''; display: var(--tinte-display); position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--barra-tinte); }
 
 /* Los enlaces de la barra inferior nunca van subrayados (Favoritos salia subrayado en Inicio) */
 nav a.item, nav a.item:hover, nav a.item:focus, nav a.item:active, nav a.item:visited { text-decoration: none; outline: none; }
@@ -787,22 +786,26 @@ nav .item { -webkit-tap-highlight-color: transparent; }   /* sin el recuadro azu
 :root .tarjeta-favorito .fragmento, :root .tarjeta-mapa .descripcion, :root .tarjeta-historia .resumen { font-size: var(--letra-lista-texto); }
 :root .tarjeta-mapa .referencia, :root .tarjeta-oracion .referencia, :root .tarjeta-historia .referencia { font-size: var(--letra-lista-ref); }
 
-/* ===== Leer: fila de buscar y A-/A+ bajo el encabezado. Va superpuesta al texto (no lo empuja) y se esconde tras el encabezado al bajar ===== */
-:root { --btn-lectura: 38px; --fila-lectura-alto: 48px; }
-:root .fila-lectura-ancla { position: relative; flex: 0 0 0px; height: 0; z-index: 30; }
-:root .fila-lectura { position: absolute; top: 0; left: 0; right: 0; height: var(--fila-lectura-alto); display: flex; align-items: center; justify-content: flex-end; padding: 0 var(--btn-borde-x);
-  border-bottom: var(--oro-linea-px) solid transparent; border-image: var(--oro-linea) 1; transition: transform 0.2s ease, visibility 0.2s; }
-:root .fila-lectura.oculta { transform: translateY(-100%); visibility: hidden; }
+/* ===== Leer: fila de buscar y A-/A+ DENTRO del encabezado: un solo fondo y la linea dorada al pie de la franja. El margen negativo hace que
+   no empuje el texto; al ocultarse, el encabezado se acorta y la linea sube con el ===== */
+:root { --btn-lectura: 38px; --fila-lectura-alto: 48px; --fila-lectura-paso: 0.2s ease; }
+:root header:has(> .fila-lectura) { transition: padding-bottom var(--fila-lectura-paso), margin-bottom var(--fila-lectura-paso); }
+:root header:has(> .fila-lectura:not(.oculta)) { padding-bottom: calc(1.6vh + var(--fila-lectura-alto)); margin-bottom: calc(-1 * var(--fila-lectura-alto)); }
+/* la textura y el tinte miden siempre como con la fila abierta (oculta, solo se recortan): la imagen no cambia de tamano ni salta */
+:root header:has(> .fila-lectura)::before, :root header:has(> .fila-lectura)::after { clip-path: inset(0 0 0 0); transition: bottom var(--fila-lectura-paso), clip-path var(--fila-lectura-paso); }
+:root header:has(> .fila-lectura.oculta)::before, :root header:has(> .fila-lectura.oculta)::after { bottom: calc(-1 * var(--fila-lectura-alto)); clip-path: inset(0 0 var(--fila-lectura-alto) 0); }
+:root .fila-lectura { position: absolute; left: 0; right: 0; bottom: 0; height: var(--fila-lectura-alto); display: flex; align-items: center; justify-content: flex-end; padding: 0 var(--btn-borde-x);
+  transition: opacity var(--fila-lectura-paso), visibility var(--fila-lectura-paso); }
+:root .fila-lectura.oculta { opacity: 0; visibility: hidden; }
 :root .fila-lectura .control-tamano { gap: 12px; }
 :root .fila-lectura .btn-tamano { width: var(--btn-lectura); height: var(--btn-lectura); }
 :root .fila-lectura #tam-menos { font-size: 14px; }
 :root .fila-lectura #tam-mas { font-size: 16px; }
 :root .fila-lectura #btn-busqueda svg { width: 19px; height: 19px; }
-:root .fila-lectura-ancla ~ main { padding-top: calc(2vh + var(--fila-lectura-alto)); }
+:root header:has(> .fila-lectura) ~ main { padding-top: calc(2vh + var(--fila-lectura-alto)); }
 :root header:not(.hero) > div.titulo-lectura:has(> #titulo-header) { top: 0; }
-/* las cintas de separadores cuelgan DEBAJO de la fila (sobre ella casi no se veian) y suben con ella al ocultarse */
-:root .rincon-separadores { transition: top 0.2s ease, background 0.15s ease; }
-:root header:has(+ .fila-lectura-ancla > .fila-lectura:not(.oculta)) .rincon-separadores { top: calc(100% + var(--fila-lectura-alto) + 2px); }
+/* el menu sigue saliendo junto a su boton, no debajo de la fila */
+:root header:has(> .fila-lectura:not(.oculta)) .menu-principal { top: calc(100% - var(--fila-lectura-alto)); }
 
 /* ===== Inicio: etiqueta «Versiculo de hoy» montada sobre el borde del recuadro, con el estilo de «Publicidad» ===== */
 :root { --etiqueta-versiculo-x: 56px; }
