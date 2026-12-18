@@ -713,8 +713,9 @@ html[data-tema="ambar"]{--critico-fondo:#FFF3E5;--critico-barra:#93421D}
     <main>
       <div class="versiculo-dia">
         <div class="llama">🔥</div>
+        <span class="etiqueta-ads etiqueta-versiculo">Versículo de hoy</span>
         <div class="versiculo-texto" id="versiculo-texto">Lámpara es a mis pies tu palabra, y lumbrera a mi camino.</div>
-        <p class="versiculo-ref" id="versiculo-ref">SALMOS 119:105 — Versículo de hoy</p>
+        <p class="versiculo-ref" id="versiculo-ref">SALMOS 119:105</p>
       </div>
 
       <div class="bloque-seccion">
@@ -791,10 +792,10 @@ html[data-tema="ambar"]{--critico-fondo:#FFF3E5;--critico-barra:#93421D}
 
       const matchEncabezado = verso[1].match(/^(<em>.*?<\/em>)\s*/);
       textoEl.innerHTML = matchEncabezado ? verso[1].slice(matchEncabezado[0].length) : verso[1];
-      refEl.textContent = `${nombreLibro} ${elegido.capitulo}:${elegido.versiculo} — Versículo de hoy`;
+      refEl.textContent = `${nombreLibro} ${elegido.capitulo}:${elegido.versiculo}`;
     } catch (e) {
       textoEl.textContent = 'Lámpara es a mis pies tu palabra, y lumbrera a mi camino.';
-      refEl.textContent = 'SALMOS 119:105 — Versículo de hoy';
+      refEl.textContent = 'SALMOS 119:105';
     }
   }
 

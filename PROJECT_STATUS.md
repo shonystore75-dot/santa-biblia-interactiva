@@ -326,3 +326,15 @@ temático que la diferencie claramente de apps como YouVersion o Bible.is.
 - **Excepción documentada (Marfil):** el subtítulo usa `#7A4A22` en vez del bronce `#91592E` de `--acento-nav`, que no llegaba a 4,5:1 sobre el mármol. `--acento-nav` no cambia (etiqueta activa de la barra).
 - Contraste medido en el Xiaomi (capturas reales, píxeles a 3-6 px de las letras, peor caso = percentil 95): mínimo **5,37:1** (Turquesa, Historias); Marfil 5,80; Tierra 5,61; el resto entre 6,5 y 10,6. Antes: Turquesa 3,02 y Marfil 4,18. Capturas y datos en `Claude outputs/halo-subtitulo/`.
 - Pruebas a 320 y 360 px (9 paletas × «Leer», «Deuteronomio 28», «1 Tesalonicenses 5», «Cantares de Salomón 8»): sin choques con botones ni desbordes, sin reducir la letra. Fluidez al desplazar Leer: 0,1-0,4 % de fotogramas con salto, mediana 7 ms.
+
+## Observaciones del 3 de diciembre aplicadas (2026-12-17)
+Valores compartidos en `scripts/generar-temas.py` (`LISTA_*`, `BTN_LECTURA`, `FILA_LECTURA`, `ETIQUETA_VERSICULO_X`) para las 9 paletas.
+- **Listas** (Favoritos, Mapas, Oraciones, Historias): `--letra-lista-titulo/texto/ref` = `--base-verso` × 0,95 / 0,85 / 0,75 × `escalaTexto`.
+- **Leer:** buscar y A−/A+ (38 px) en una fila bajo el encabezado, superpuesta al texto; se oculta al bajar y vuelve al subir. El título usa todo el ancho, en una línea.
+- **Inicio:** «Versículo de hoy» es una etiqueta sobre el borde del recuadro, con el estilo de «Publicidad».
+
+**Excepciones**
+- **Nocturna:** la etiqueta «Versículo de hoy» lleva borde dorado (su fondo casi se confundía con la página).
+- **Listas, tope de escala 1,2:** con `escalaTexto` mayor, las listas se ven como en 1,2 para que las tarjetas no crezcan demasiado.
+- **Listas, sin guiones:** si una palabra larga no cabe, `temas.js` reduce la letra solo de ese texto (mínimo 11 px). No se parten palabras.
+- **Leer:** los botones van a la izquierda de la fila porque las cintas de separadores cuelgan a la derecha.

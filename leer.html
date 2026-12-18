@@ -1061,14 +1061,9 @@ html[data-tema="ambar"]{--critico-fondo:#FFF3E5;--critico-barra:#93421D}
   <div class="phone">
     <header>
       <div class="btn-atras" id="btn-atras" style="visibility:hidden;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></div>
-      <div style="flex:1; min-width:0;">
+      <div class="titulo-lectura" style="flex:1; min-width:0;">
         <div id="titulo-header">Leer</div>
         <div id="subtitulo-header">Reina Valera 1909 · Edición 2026</div>
-      </div>
-      <div class="control-tamano">
-        <button class="btn-tamano" id="btn-busqueda" aria-label="Buscar palabras" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
-        <button class="btn-tamano" id="tam-menos" aria-label="Reducir tamaño de letra" type="button">A−</button>
-        <button class="btn-tamano" id="tam-mas" aria-label="Aumentar tamaño de letra" type="button">A+</button>
       </div>
       <div class="btn-menu" id="btn-menu" aria-label="Abrir menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg></div>
       <div class="menu-principal" id="menu-principal">
@@ -1108,6 +1103,16 @@ html[data-tema="ambar"]{--critico-fondo:#FFF3E5;--critico-barra:#93421D}
         <div class="cinta-mango" id="mango-sep-2" data-slot="2" aria-label="Separador 2. Mantén presionado y arrastra hasta un versículo."><div class="cinta-mango-visual" data-slot="2"></div></div>
       </div>
     </header>
+
+    <div class="fila-lectura-ancla">
+      <div class="fila-lectura" id="fila-lectura">
+        <div class="control-tamano">
+          <button class="btn-tamano" id="btn-busqueda" aria-label="Buscar palabras" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+          <button class="btn-tamano" id="tam-menos" aria-label="Reducir tamaño de letra" type="button">A−</button>
+          <button class="btn-tamano" id="tam-mas" aria-label="Aumentar tamaño de letra" type="button">A+</button>
+        </div>
+      </div>
+    </div>
 
     <main id="main">
       <div class="cargando">Cargando libros…</div>
@@ -2178,6 +2183,24 @@ html[data-tema="ambar"]{--critico-fondo:#FFF3E5;--critico-barra:#93421D}
     if (arrastreCinta) return;
     if (temporizadorPresion) { clearTimeout(temporizadorPresion); temporizadorPresion = null; }
   }, { passive: true });
+
+  // Fila de buscar y A-/A+: se esconde al bajar leyendo y vuelve con un leve movimiento hacia arriba,
+  // al llegar al inicio y cada vez que cambia el contenido (otro capitulo, lista o busqueda)
+  const filaLectura = document.getElementById('fila-lectura');
+  const BAJADA_PARA_OCULTAR = 24, SUBIDA_PARA_MOSTRAR = 6;
+  let ultimoY = 0, recorrido = 0, quietaHasta = 0;
+  const mostrarFila = (ver) => { filaLectura.classList.toggle('oculta', !ver); recorrido = 0; };
+  main.addEventListener('scroll', () => {
+    const y = main.scrollTop, d = y - ultimoY;
+    ultimoY = y;
+    if (y <= 8) return mostrarFila(true);
+    if (performance.now() < quietaHasta) return; // saltos del propio programa al abrir
+    recorrido = (d > 0) === (recorrido > 0) ? recorrido + d : d;
+    if (recorrido > BAJADA_PARA_OCULTAR) mostrarFila(false);
+    else if (recorrido < -SUBIDA_PARA_MOSTRAR) mostrarFila(true);
+  }, { passive: true });
+  new MutationObserver(() => { mostrarFila(true); quietaHasta = performance.now() + 400; ultimoY = main.scrollTop; })
+    .observe(main, { childList: true });
 
   cargarIndice();
 

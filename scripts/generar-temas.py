@@ -206,7 +206,47 @@ def reglas_titulo():
         v=(nn,e.get('titulo_subir',TITULO_SUBIR),e.get('titulo_extra',TITULO_EXTRA))
         o.append(''':root[data-tema="%s"] header:not(.hero) > div:has(> #titulo-header) { top: -%dpx; --subir-extra: %dpx; }
 ''' % v)
+    o.append(reglas_listas_lectura_etiqueta())
     return ''.join(o)
+# Listas (Favoritos, Mapas, Oraciones, Historias): letra ligada a --base-verso y a la escala guardada, con tope
+LISTA_ESCALA_MAX=1.2
+LISTA_TITULO, LISTA_TEXTO, LISTA_REF = 0.95, 0.85, 0.75
+BTN_LECTURA=38          # px, lado de buscar y A-/A+ en la fila de Leer
+FILA_LECTURA=48         # px, alto de esa fila
+ETIQUETA_VERSICULO_X=56 # px desde el borde del recuadro: a la derecha de la llama
+
+def reglas_listas_lectura_etiqueta():
+    return '''
+/* ===== Letra de las listas (LISTA_* en generar-temas.py). Palabra que no cabe: temas.js reduce solo ese texto, sin guiones ===== */
+:root { --base-verso: clamp(14px, 2.6vh, 16px); --escala-lista: min(var(--escala-texto, 1), %(max)s);
+  --letra-lista-titulo: calc(var(--base-verso) * %(tit)s * var(--escala-lista));
+  --letra-lista-texto: calc(var(--base-verso) * %(txt)s * var(--escala-lista));
+  --letra-lista-ref: calc(var(--base-verso) * %(ref)s * var(--escala-lista)); }
+:root .tarjeta-favorito .referencia, :root .tarjeta-mapa .titulo, :root .tarjeta-oracion .titulo, :root .tarjeta-historia .titulo { font-size: var(--letra-lista-titulo); }
+:root .tarjeta-favorito .fragmento, :root .tarjeta-mapa .descripcion, :root .tarjeta-historia .resumen { font-size: var(--letra-lista-texto); }
+:root .tarjeta-mapa .referencia, :root .tarjeta-oracion .referencia, :root .tarjeta-historia .referencia { font-size: var(--letra-lista-ref); }
+
+/* ===== Leer: fila de buscar y A-/A+ bajo el encabezado. Va superpuesta al texto (no lo empuja) y se esconde tras el encabezado al bajar ===== */
+:root { --btn-lectura: %(btn)dpx; --fila-lectura-alto: %(fila)dpx; }
+:root .fila-lectura-ancla { position: relative; flex: 0 0 0px; height: 0; z-index: 30; }
+:root .fila-lectura { position: absolute; top: 0; left: 0; right: 0; height: var(--fila-lectura-alto); display: flex; align-items: center; padding: 0 var(--btn-borde-x);
+  border-bottom: var(--oro-linea-px) solid transparent; border-image: var(--oro-linea) 1; transition: transform 0.2s ease, visibility 0.2s; }
+:root .fila-lectura.oculta { transform: translateY(-100%%); visibility: hidden; }
+:root .fila-lectura .control-tamano { gap: 12px; }
+:root .fila-lectura .btn-tamano { width: var(--btn-lectura); height: var(--btn-lectura); }
+:root .fila-lectura #tam-menos { font-size: 14px; }
+:root .fila-lectura #tam-mas { font-size: 16px; }
+:root .fila-lectura #btn-busqueda svg { width: 19px; height: 19px; }
+:root .fila-lectura-ancla ~ main { padding-top: calc(2vh + var(--fila-lectura-alto)); }
+:root header:not(.hero) > div.titulo-lectura:has(> #titulo-header) { top: 0; }
+
+/* ===== Inicio: etiqueta «Versiculo de hoy» montada sobre el borde del recuadro, con el estilo de «Publicidad» ===== */
+:root { --etiqueta-versiculo-x: %(x)dpx; }
+:root .phone .etiqueta-versiculo { left: var(--etiqueta-versiculo-x); white-space: nowrap; z-index: 5; }
+/* excepcion solo Nocturna: borde dorado, porque su fondo casi se confunde con la pagina */
+:root[data-tema="nocturna"] .phone .etiqueta-versiculo { border: var(--oro-borde-px) solid var(--oro-borde); padding: 1px 7px; }
+''' % dict(max=LISTA_ESCALA_MAX, tit=LISTA_TITULO, txt=LISTA_TEXTO, ref=LISTA_REF, btn=BTN_LECTURA, fila=FILA_LECTURA, x=ETIQUETA_VERSICULO_X)
+
 def css():
     o=['/* GENERADO por scripts/generar-temas.py: no editar a mano. 9 paletas; la de por defecto es Turquesa renovacion. */\n']
     def bloque(sel,n):
@@ -293,16 +333,17 @@ def css():
    (las reglas de cada pagina usan 'background' abreviado; aqui se sube la especificidad para que no la pisen) */
 :root .phone { isolation: isolate; background-color: var(--fondo); }
 :root header:not(.hero) { background: var(--nav-grad); background-color: var(--nav); border-bottom: var(--oro-linea-px) solid transparent; border-image: var(--oro-linea) 1; position: relative; z-index: var(--z-barra); isolation: var(--aislar-barra); }
+:root .fila-lectura { background: var(--nav-grad); background-color: var(--nav); isolation: var(--aislar-barra); }
 :root nav { background: var(--nav-grad); background-color: var(--nav); border-top: var(--oro-linea-px) solid transparent; border-image: var(--oro-linea) 1; position: relative; isolation: var(--aislar-barra); }
-:root .phone::before, :root header:not(.hero)::before, :root nav::before {
+:root .phone::before, :root header:not(.hero)::before, :root nav::before, :root .fila-lectura::before {
   content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-repeat: repeat;
 }
 :root .phone::before { display: var(--fondo-display); background-image: var(--textura-fondo); background-size: var(--tamano-fondo); background-repeat: var(--repeticion-fondo, repeat); background-position: var(--posicion-fondo, 0 0); opacity: var(--intensidad-fondo); }
-:root header:not(.hero)::before, :root nav::before { display: var(--barra-display); background-image: var(--textura-barra); background-size: var(--tamano-barra); background-repeat: var(--repeticion-barra); opacity: var(--intensidad-barra); }
-:root header:not(.hero)::before { background-position: var(--posicion-encabezado); }
+:root header:not(.hero)::before, :root nav::before, :root .fila-lectura::before { display: var(--barra-display); background-image: var(--textura-barra); background-size: var(--tamano-barra); background-repeat: var(--repeticion-barra); opacity: var(--intensidad-barra); }
+:root header:not(.hero)::before, :root .fila-lectura::before { background-position: var(--posicion-encabezado); }
 :root nav::before { background-position: var(--posicion-nav); }
 /* tinte + degradado vertical leve ENCIMA de la textura de la barra (solo Azul clasico) */
-:root header:not(.hero)::after, :root nav::after { content: ''; display: var(--tinte-display); position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--barra-tinte); }
+:root header:not(.hero)::after, :root nav::after, :root .fila-lectura::after { content: ''; display: var(--tinte-display); position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--barra-tinte); }
 
 /* Los enlaces de la barra inferior nunca van subrayados (Favoritos salia subrayado en Inicio) */
 nav a.item, nav a.item:hover, nav a.item:focus, nav a.item:active, nav a.item:visited { text-decoration: none; outline: none; }

@@ -40,6 +40,11 @@
   var inicial = leerGuardada();
   document.documentElement.setAttribute('data-tema', inicial);
   avisarSistema(inicial);
+  // La escala de letra guardada vale tambien en las listas (temas.css le pone tope alli)
+  try {
+    var escala = parseFloat(localStorage.getItem('escalaTexto'));
+    if (!isNaN(escala)) document.documentElement.style.setProperty('--escala-texto', escala);
+  } catch (e) {}
   document.addEventListener('DOMContentLoaded', function () { avisarSistema(window.temaActual()); });
 
   // Precarga de los dibujos de la barra inferior de la paleta actual.
@@ -62,6 +67,40 @@
   document.addEventListener('dragstart', anularEn('a, img'), true);
   document.addEventListener('contextmenu', anularEn(SIN_MENU), true);
 
+  // Listas: si una palabra larga no cabe en su columna, se reduce la letra solo de ese texto, lo necesario (nunca con guiones)
+  var TEXTOS_LISTA = '.tarjeta-favorito .referencia, .tarjeta-favorito .fragmento, .tarjeta-mapa .titulo, .tarjeta-mapa .referencia, .tarjeta-mapa .descripcion, ' +
+    '.tarjeta-oracion .titulo, .tarjeta-oracion .referencia, .tarjeta-historia .titulo, .tarjeta-historia .referencia, .tarjeta-historia .resumen';
+  document.addEventListener('DOMContentLoaded', function () {
+    var pendiente = false;
+    function caber() {
+      pendiente = false;
+      var textos = Array.prototype.slice.call(document.querySelectorAll(TEXTOS_LISTA));
+      if (!textos.length) return;
+      // Un rango como «31-32» no se corta en su guion: detras va un unificador invisible (U+2060)
+      textos.forEach(function (el) {
+        el.style.fontSize = '';
+        if (!el.classList.contains('referencia')) return;
+        el.childNodes.forEach(function (n) {
+          if (n.nodeType === 3 && /-(?!\u2060)/.test(n.data)) n.data = n.data.replace(/-(?!\u2060)/g, '-\u2060');
+        });
+      });
+      var sobran = textos.filter(function (el) { return el.clientWidth && el.scrollWidth > el.clientWidth; });
+      if (!sobran.length) return;
+      var prueba = sobran[0]; prueba.style.fontSize = '100px';
+      var zoom = (parseFloat(getComputedStyle(prueba).fontSize) / 100) || 1; prueba.style.fontSize = '';
+      sobran.forEach(function (el) {
+        var px = parseFloat(getComputedStyle(el).fontSize);
+        while (el.scrollWidth > el.clientWidth && px > 11) { px -= 0.5; el.style.fontSize = (px / zoom) + 'px'; }
+      });
+    }
+    function pedir() { if (!pendiente) { pendiente = true; requestAnimationFrame(caber); } }
+    new MutationObserver(pedir).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    new MutationObserver(pedir).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'data-tema'] });
+    window.addEventListener('resize', pedir);
+    if (document.fonts) document.fonts.ready.then(pedir);
+    pedir();
+  });
+
   // Titulos largos del encabezado ("Deuteronomio 28"): una sola linea. Si no cabe junto a los botones, la linea sube lo justo
   // para pasar por encima de buscar y A-/A+, y solo si aun asi llegaria al menu se reduce la letra.
   document.addEventListener('DOMContentLoaded', function () {
@@ -72,6 +111,7 @@
       pendiente = false;
       t.classList.remove('titulo-ancho'); t.style.fontSize = ''; bloque.style.top = '';
       var herramientas = cabecera.querySelector('.control-tamano'), menu = cabecera.querySelector('.btn-menu');
+      if (bloque.classList.contains('titulo-lectura')) return unaLinea();
       if (!herramientas || !menu) return;   // sin botones en medio, el titulo puede ocupar dos lineas
       var columna = bloque.getBoundingClientRect().width;
       t.classList.add('titulo-ancho');
@@ -92,6 +132,15 @@
         bloque.style.position = 'relative';
         bloque.style.top = ((parseFloat(getComputedStyle(bloque).top) || 0) - Math.ceil(sobra)) + 'px';
       }
+    }
+    // Leer: los botones estan en su propia fila; el titulo usa todo el ancho entre la flecha y el menu, en una linea
+    function unaLinea() {
+      t.style.whiteSpace = 'nowrap';
+      if (t.scrollWidth <= t.clientWidth) return;
+      var base = parseFloat(getComputedStyle(t).fontSize);
+      t.style.fontSize = '100px'; var zoom = (parseFloat(getComputedStyle(t).fontSize) / 100) || 1; t.style.fontSize = '';
+      var px = Math.floor(base * t.clientWidth / t.scrollWidth * 10) / 10;
+      do { t.style.fontSize = (px / zoom) + 'px'; px -= 0.5; } while (t.scrollWidth > t.clientWidth && px > 11);
     }
     function pedir() { if (!pendiente) { pendiente = true; requestAnimationFrame(ajustar); } }
     new MutationObserver(ajustar).observe(t, { childList: true, characterData: true, subtree: true });
