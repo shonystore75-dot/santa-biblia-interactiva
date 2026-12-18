@@ -229,7 +229,7 @@ def reglas_listas_lectura_etiqueta():
 /* ===== Leer: fila de buscar y A-/A+ bajo el encabezado. Va superpuesta al texto (no lo empuja) y se esconde tras el encabezado al bajar ===== */
 :root { --btn-lectura: %(btn)dpx; --fila-lectura-alto: %(fila)dpx; }
 :root .fila-lectura-ancla { position: relative; flex: 0 0 0px; height: 0; z-index: 30; }
-:root .fila-lectura { position: absolute; top: 0; left: 0; right: 0; height: var(--fila-lectura-alto); display: flex; align-items: center; padding: 0 var(--btn-borde-x);
+:root .fila-lectura { position: absolute; top: 0; left: 0; right: 0; height: var(--fila-lectura-alto); display: flex; align-items: center; justify-content: flex-end; padding: 0 var(--btn-borde-x);
   border-bottom: var(--oro-linea-px) solid transparent; border-image: var(--oro-linea) 1; transition: transform 0.2s ease, visibility 0.2s; }
 :root .fila-lectura.oculta { transform: translateY(-100%%); visibility: hidden; }
 :root .fila-lectura .control-tamano { gap: 12px; }
@@ -239,6 +239,9 @@ def reglas_listas_lectura_etiqueta():
 :root .fila-lectura #btn-busqueda svg { width: 19px; height: 19px; }
 :root .fila-lectura-ancla ~ main { padding-top: calc(2vh + var(--fila-lectura-alto)); }
 :root header:not(.hero) > div.titulo-lectura:has(> #titulo-header) { top: 0; }
+/* las cintas de separadores cuelgan DEBAJO de la fila (sobre ella casi no se veian) y suben con ella al ocultarse */
+:root .rincon-separadores { transition: top 0.2s ease, background 0.15s ease; }
+:root header:has(+ .fila-lectura-ancla > .fila-lectura:not(.oculta)) .rincon-separadores { top: calc(100%% + var(--fila-lectura-alto) + 2px); }
 
 /* ===== Inicio: etiqueta «Versiculo de hoy» montada sobre el borde del recuadro, con el estilo de «Publicidad» ===== */
 :root { --etiqueta-versiculo-x: %(x)dpx; }
