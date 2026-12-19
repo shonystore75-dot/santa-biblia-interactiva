@@ -150,7 +150,7 @@
           el.style.fontSize = ''; el.style.whiteSpace = 'nowrap';
           reducir(el, minimo(par[1]), function () {
             var a = cajaTexto(el).getBoundingClientRect(), m = menu.getBoundingClientRect();
-            return (a.right > m.left - 2 && a.top < m.bottom && a.bottom > m.top) || a.width > el.parentElement.clientWidth - 8;
+            return (a.right > m.left && a.top < m.bottom && a.bottom > m.top) || a.width > el.parentElement.clientWidth - 8;
           });
         });
       }
