@@ -101,52 +101,44 @@
     pedir();
   });
 
-  // Titulos largos del encabezado ("Deuteronomio 28"): una sola linea. Si no cabe junto a los botones, la linea sube lo justo
-  // para pasar por encima de buscar y A-/A+, y solo si aun asi llegaria al menu se reduce la letra.
+  // Titulos largos del encabezado ("Deuteronomio 28"): una sola linea, reduciendo la letra hasta 15px; si aun no cabe, dos
+  // lineas (.titulo-dos). En Leer, ademas, se calcula cuanto mide de mas la franja con la fila de botones (--fila-extra).
+  var LETRA_MINIMA_TITULO = 15;
   document.addEventListener('DOMContentLoaded', function () {
     var t = document.getElementById('titulo-header');
     if (!t) return;
     var bloque = t.parentElement, cabecera = t.closest('header'), pendiente = false;
     function ajustar() {
       pendiente = false;
-      t.classList.remove('titulo-ancho'); t.style.fontSize = ''; bloque.style.top = '';
-      var herramientas = cabecera.querySelector('.control-tamano'), menu = cabecera.querySelector('.btn-menu');
-      if (bloque.classList.contains('titulo-lectura')) return unaLinea();
-      if (!herramientas || !menu) return;   // sin botones en medio, el titulo puede ocupar dos lineas
-      var columna = bloque.getBoundingClientRect().width;
-      t.classList.add('titulo-ancho');
-      if (t.getBoundingClientRect().width <= columna + 0.5) { t.classList.remove('titulo-ancho'); return; }
-      var base = parseFloat(getComputedStyle(t).fontSize);
-      var libre = menu.getBoundingClientRect().left - 6 - t.getBoundingClientRect().left, ancho = t.getBoundingClientRect().width;
-      // 'base' es la letra YA ampliada por el telefono (zoom de texto de Android, p. ej. 1,16): al asignarla como px se ampliaria otra vez,
-      // asi que se divide por ese factor (se mide con una letra de prueba de 100px)
-      t.style.fontSize = '100px'; var zoom = (parseFloat(getComputedStyle(t).fontSize) / 100) || 1; t.style.fontSize = '';
-      if (ancho > libre) t.style.fontSize = (Math.max(13, Math.floor(base * libre / ancho * 10) / 10) / zoom) + 'px';
-      var r = t.getBoundingClientRect(), h = herramientas.getBoundingClientRect(), letra = parseFloat(getComputedStyle(t).fontSize);
-      // --subir-extra: lo que la paleta sube de mas tambien los titulos largos; con tilde la mitad, para no entrar en la barra de estado
-      var extra = parseFloat(getComputedStyle(bloque).getPropertyValue('--subir-extra')) || 0;
-      if (/[áéíóúüñ]/i.test(t.textContent)) extra /= 2;
-      var sobra = (r.bottom - letra * 0.22) - (h.top - 4 - extra);   // borde inferior de las mayusculas contra el borde superior de los botones
-      if (r.right > h.left - 4 && sobra > 0) {
-        // con 'top' y no 'translate': asi el halo oscuro del titulo sigue pintandose detras de los botones
-        bloque.style.position = 'relative';
-        bloque.style.top = ((parseFloat(getComputedStyle(bloque).top) || 0) - Math.ceil(sobra)) + 'px';
+      t.classList.remove('titulo-dos'); t.style.fontSize = '';
+      if (t.scrollWidth > t.clientWidth) {
+        var base = parseFloat(getComputedStyle(t).fontSize);
+        // 'base' es la letra YA ampliada por el telefono (zoom de texto de Android, p. ej. 1,16): al asignarla como px se ampliaria
+        // otra vez, asi que se divide por ese factor (se mide con una letra de prueba de 100px)
+        t.style.fontSize = '100px'; var zoom = (parseFloat(getComputedStyle(t).fontSize) / 100) || 1; t.style.fontSize = '';
+        var px = Math.max(LETRA_MINIMA_TITULO, Math.floor(base * t.clientWidth / t.scrollWidth * 10) / 10);
+        t.style.fontSize = (px / zoom) + 'px';
+        while (t.scrollWidth > t.clientWidth && px > LETRA_MINIMA_TITULO) {
+          px = Math.max(LETRA_MINIMA_TITULO, px - 0.5); t.style.fontSize = (px / zoom) + 'px';
+        }
+        if (t.scrollWidth > t.clientWidth) t.classList.add('titulo-dos');
       }
+      medirFila();
     }
-    // Leer: los botones estan en su propia fila; el titulo usa todo el ancho entre la flecha y el menu, en una linea
-    function unaLinea() {
-      t.style.whiteSpace = 'nowrap';
-      if (t.scrollWidth <= t.clientWidth) return;
-      var base = parseFloat(getComputedStyle(t).fontSize);
-      t.style.fontSize = '100px'; var zoom = (parseFloat(getComputedStyle(t).fontSize) / 100) || 1; t.style.fontSize = '';
-      var px = Math.floor(base * t.clientWidth / t.scrollWidth * 10) / 10;
-      do { t.style.fontSize = (px / zoom) + 'px'; px -= 0.5; } while (t.scrollWidth > t.clientWidth && px > 11);
+    function medirFila() {
+      var fila = cabecera.querySelector('.fila-lectura');
+      if (!fila) return;
+      var cs = getComputedStyle(cabecera), raiz = getComputedStyle(document.documentElement);
+      var texto = bloque.getBoundingClientRect().bottom - cabecera.getBoundingClientRect().top, borde = parseFloat(cs.borderBottomWidth) || 0;
+      var oculta = Math.max(parseFloat(cs.minHeight) || 0, texto + (parseFloat(raiz.getPropertyValue('--franja-relleno')) || 0) + borde);
+      var visible = texto + (parseFloat(raiz.getPropertyValue('--fila-lectura-alto')) || 0) + borde;
+      cabecera.parentElement.style.setProperty('--fila-extra', Math.max(0, visible - oculta) + 'px');
     }
     function pedir() { if (!pendiente) { pendiente = true; requestAnimationFrame(ajustar); } }
     new MutationObserver(ajustar).observe(t, { childList: true, characterData: true, subtree: true });
     window.addEventListener('resize', pedir);
     new MutationObserver(pedir).observe(document.documentElement, { attributes: true, attributeFilter: ['data-tema'] });
-    if (document.fonts) document.fonts.ready.then(ajustar);
+    if (document.fonts) { document.fonts.ready.then(ajustar); if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', pedir); }
     ajustar();
   });
 

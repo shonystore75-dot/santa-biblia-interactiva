@@ -773,9 +773,14 @@ nav .item { -webkit-tap-highlight-color: transparent; }   /* sin el recuadro azu
 :root .contenido-ads .marcador { line-height: 1.35; }
 :root .contenido-ads .marcador-sub { font-size: 9px; line-height: 1.3; }
 
-/* ===== Titulo del encabezado (con su subtitulo): sube lo mismo en todas las paletas (TITULO_SUBIR en generar-temas.py).
-   Los titulos que no caben en su columna (temas.js les pone .titulo-ancho) se quedan en una linea y pasan POR ENCIMA de los botones de buscar y A-/A+ ===== */
-:root header:not(.hero) > div:has(> #titulo-header) { position: relative; top: -18px; --subir-extra: 3px; min-width: 0; }
+/* ===== Franja superior (FRANJA_* en generar-temas.py): mismo alto minimo en todas las pantallas interiores y paletas ===== */
+:root { --franja-alto: calc(var(--btn-top) + 72px); --franja-relleno: 8px; --fila-extra: 24px; --titulo-subir: 18px; }
+:root header:not(.hero) { box-sizing: border-box; min-height: var(--franja-alto); padding-bottom: var(--franja-relleno); }
+/* Titulo y subtitulo: suben lo mismo en todas las paletas (TITULO_SUBIR). Titulo en una linea; temas.js reduce la letra hasta 15px y,
+   si aun no cabe, le pone .titulo-dos (dos lineas) */
+:root header:not(.hero) > div:has(> #titulo-header) { position: relative; margin-top: calc(-1 * var(--titulo-subir)); align-self: flex-start; flex: 1; min-width: 0; }
+:root header:not(.hero) #titulo-header { white-space: nowrap; }
+:root header:not(.hero) #titulo-header.titulo-dos { white-space: normal; line-height: 1.15; }
 
 /* ===== Letra de las listas (LISTA_* en generar-temas.py). Palabra que no cabe: temas.js reduce solo ese texto, sin guiones ===== */
 :root { --base-verso: clamp(14px, 2.6vh, 16px); --escala-lista: min(var(--escala-texto, 1), 1.2);
@@ -788,12 +793,13 @@ nav .item { -webkit-tap-highlight-color: transparent; }   /* sin el recuadro azu
 
 /* ===== Leer: fila de buscar y A-/A+ DENTRO del encabezado: un solo fondo y la linea dorada al pie de la franja. El margen negativo hace que
    no empuje el texto; al ocultarse, el encabezado se acorta y la linea sube con el ===== */
-:root { --btn-lectura: 38px; --fila-lectura-alto: 48px; --fila-lectura-paso: 0.2s ease; }
+:root { --btn-lectura: 38px; --fila-lectura-alto: 46px; --fila-lectura-paso: 0.2s ease; }
 :root header:has(> .fila-lectura) { transition: padding-bottom var(--fila-lectura-paso), margin-bottom var(--fila-lectura-paso); }
-:root header:has(> .fila-lectura:not(.oculta)) { padding-bottom: calc(1.6vh + var(--fila-lectura-alto)); margin-bottom: calc(-1 * var(--fila-lectura-alto)); }
+:root header:has(> .fila-lectura:not(.oculta)) { padding-bottom: var(--fila-lectura-alto); margin-bottom: calc(-1 * var(--fila-extra)); }
+:root header:has(> .fila-lectura.oculta) { padding-bottom: calc(var(--fila-lectura-alto) - var(--fila-extra)); }
 /* la textura y el tinte miden siempre como con la fila abierta (oculta, solo se recortan): la imagen no cambia de tamano ni salta */
 :root header:has(> .fila-lectura)::before, :root header:has(> .fila-lectura)::after { clip-path: inset(0 0 0 0); transition: bottom var(--fila-lectura-paso), clip-path var(--fila-lectura-paso); }
-:root header:has(> .fila-lectura.oculta)::before, :root header:has(> .fila-lectura.oculta)::after { bottom: calc(-1 * var(--fila-lectura-alto)); clip-path: inset(0 0 var(--fila-lectura-alto) 0); }
+:root header:has(> .fila-lectura.oculta)::before, :root header:has(> .fila-lectura.oculta)::after { bottom: calc(-1 * var(--fila-extra)); clip-path: inset(0 0 var(--fila-extra) 0); }
 :root .fila-lectura { position: absolute; left: 0; right: 0; bottom: 0; height: var(--fila-lectura-alto); display: flex; align-items: center; justify-content: flex-end; padding: 0 var(--btn-borde-x);
   transition: opacity var(--fila-lectura-paso), visibility var(--fila-lectura-paso); }
 :root .fila-lectura.oculta { opacity: 0; visibility: hidden; }
@@ -802,10 +808,9 @@ nav .item { -webkit-tap-highlight-color: transparent; }   /* sin el recuadro azu
 :root .fila-lectura #tam-menos { font-size: 14px; }
 :root .fila-lectura #tam-mas { font-size: 16px; }
 :root .fila-lectura #btn-busqueda svg { width: 19px; height: 19px; }
-:root header:has(> .fila-lectura) ~ main { padding-top: calc(2vh + var(--fila-lectura-alto)); }
-:root header:not(.hero) > div.titulo-lectura:has(> #titulo-header) { top: 0; }
+:root header:has(> .fila-lectura) ~ main { padding-top: calc(2vh + var(--fila-extra)); }
 /* el menu sigue saliendo junto a su boton, no debajo de la fila */
-:root header:has(> .fila-lectura:not(.oculta)) .menu-principal { top: calc(100% - var(--fila-lectura-alto)); }
+:root header:has(> .fila-lectura:not(.oculta)) .menu-principal { top: calc(100% - var(--fila-extra)); }
 
 /* ===== Inicio: etiqueta «Versiculo de hoy» montada sobre el borde del recuadro, con el estilo de «Publicidad» ===== */
 :root { --etiqueta-versiculo-x: 56px; }
@@ -825,8 +830,6 @@ nav .item { -webkit-tap-highlight-color: transparent; }   /* sin el recuadro azu
 /* Subtitulo del encabezado (Leer y demas): peso 500 y un halo fuerte y apilado del color de la barra (--halo-sub; Marfil ademas oscurece el color, --color-sub), para que se lea sobre la textura o el dibujo (Tierra conserva su sombra) */
 :root header:not(.hero) #subtitulo-header { font-weight: 500; color: var(--color-sub);
   text-shadow: 0 0 1px var(--halo-sub), 0 0 2px var(--halo-sub), 0 0 3px var(--halo-sub), 0 0 4px var(--halo-sub), 0 0 5px var(--halo-sub), 0 0 6px var(--halo-sub), 0 0 8px var(--halo-sub), 0 0 10px var(--halo-sub), 0 0 14px var(--halo-sub); }
-:root header:not(.hero) #titulo-header.titulo-ancho { white-space: nowrap; width: max-content; position: relative; }
-
 /* ===== Numeros de versiculo (todas las paletas): letra serif de la app en negrita, sobre la linea, con subrayado dorado fino ===== */
 :root .phone .verso .num { display: inline-block; font-family: 'Source Serif 4', serif; font-weight: 700; font-size: 0.86em; line-height: 1.1;
   vertical-align: baseline; color: var(--cita); padding: 0 1px 1px; margin-right: 6px; border-bottom: 1.5px solid var(--oro-borde); }
@@ -876,20 +879,15 @@ nav .item { -webkit-tap-highlight-color: transparent; }   /* sin el recuadro azu
 :root[data-tema="olivo"] :is(.btn-atras, .btn-menu, .btn-tamano, .btn-ir-verso-flotante) {
   background-color: #213004; background-image: url('texturas/piedra_olivo_oscura.webp'); background-size: 160px auto; background-position: center; background-repeat: no-repeat;
 }
-/* Verde olivo: imagen propia en el encabezado (cover, anclada a la derecha), sin velo sobre el paisaje */
+/* Verde olivo: imagen propia en el encabezado (alto fijo --paisaje-alto, no se escala con la franja), sin velo sobre el paisaje */
 :root[data-tema="olivo"] header:not(.hero)::before {
-  background-image: url('texturas/encabezado_olivo.webp'); background-size: auto 140%; background-position: 85% 0; background-repeat: no-repeat;
+  background-image: url('texturas/encabezado_olivo.webp'); background-size: auto max(163px, 100%); background-position: 85% 0; background-repeat: no-repeat;
 }
 /* Verde olivo: oscurecimiento difuso, sin contorno, SOLO detras del titulo y el subtitulo (sigue el tamano de su caja; las mascaras lo desvanecen por los 4 lados) */
 :root[data-tema="olivo"] header:not(.hero) > div:has(> #titulo-header) { position: relative; }
 :root[data-tema="olivo"] header:not(.hero) > div:has(> #titulo-header)::before {
   content: ''; position: absolute; top: -30px; left: -42px; right: -76px; bottom: calc(-1.4vh - 0px); z-index: -1; pointer-events: none; background: rgba(24,38,5,0.70);
   -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0) calc(48px * 0), rgba(0,0,0,0.08) calc(48px * 0.2), rgba(0,0,0,0.32) calc(48px * 0.4), rgba(0,0,0,0.68) calc(48px * 0.6), rgba(0,0,0,0.92) calc(48px * 0.8), rgba(0,0,0,1) calc(48px * 1), rgba(0,0,0,1) calc(100% - 80px * 1), rgba(0,0,0,0.92) calc(100% - 80px * 0.8), rgba(0,0,0,0.68) calc(100% - 80px * 0.6), rgba(0,0,0,0.32) calc(100% - 80px * 0.4), rgba(0,0,0,0.08) calc(100% - 80px * 0.2), rgba(0,0,0,0) calc(100% - 80px * 0)), linear-gradient(180deg, rgba(0,0,0,0) calc(38px * 0), rgba(0,0,0,0.08) calc(38px * 0.2), rgba(0,0,0,0.32) calc(38px * 0.4), rgba(0,0,0,0.68) calc(38px * 0.6), rgba(0,0,0,0.92) calc(38px * 0.8), rgba(0,0,0,1) calc(38px * 1), rgba(0,0,0,1) calc(100% - calc(1.4vh + 0px + 6px) * 1), rgba(0,0,0,0.92) calc(100% - calc(1.4vh + 0px + 6px) * 0.8), rgba(0,0,0,0.68) calc(100% - calc(1.4vh + 0px + 6px) * 0.6), rgba(0,0,0,0.32) calc(100% - calc(1.4vh + 0px + 6px) * 0.4), rgba(0,0,0,0.08) calc(100% - calc(1.4vh + 0px + 6px) * 0.2), rgba(0,0,0,0) calc(100% - calc(1.4vh + 0px + 6px) * 0)); mask-image: linear-gradient(90deg, rgba(0,0,0,0) calc(48px * 0), rgba(0,0,0,0.08) calc(48px * 0.2), rgba(0,0,0,0.32) calc(48px * 0.4), rgba(0,0,0,0.68) calc(48px * 0.6), rgba(0,0,0,0.92) calc(48px * 0.8), rgba(0,0,0,1) calc(48px * 1), rgba(0,0,0,1) calc(100% - 80px * 1), rgba(0,0,0,0.92) calc(100% - 80px * 0.8), rgba(0,0,0,0.68) calc(100% - 80px * 0.6), rgba(0,0,0,0.32) calc(100% - 80px * 0.4), rgba(0,0,0,0.08) calc(100% - 80px * 0.2), rgba(0,0,0,0) calc(100% - 80px * 0)), linear-gradient(180deg, rgba(0,0,0,0) calc(38px * 0), rgba(0,0,0,0.08) calc(38px * 0.2), rgba(0,0,0,0.32) calc(38px * 0.4), rgba(0,0,0,0.68) calc(38px * 0.6), rgba(0,0,0,0.92) calc(38px * 0.8), rgba(0,0,0,1) calc(38px * 1), rgba(0,0,0,1) calc(100% - calc(1.4vh + 0px + 6px) * 1), rgba(0,0,0,0.92) calc(100% - calc(1.4vh + 0px + 6px) * 0.8), rgba(0,0,0,0.68) calc(100% - calc(1.4vh + 0px + 6px) * 0.6), rgba(0,0,0,0.32) calc(100% - calc(1.4vh + 0px + 6px) * 0.4), rgba(0,0,0,0.08) calc(100% - calc(1.4vh + 0px + 6px) * 0.2), rgba(0,0,0,0) calc(100% - calc(1.4vh + 0px + 6px) * 0)); -webkit-mask-composite: source-in; mask-composite: intersect;
-}
-/* Verde olivo: los titulos largos sobresalen de la caja: llevan su propio velo */
-:root[data-tema="olivo"] header:not(.hero) #titulo-header.titulo-ancho::before {
-  content: ''; position: absolute; top: -22px; left: -34px; right: -56px; bottom: -16px; z-index: -1; pointer-events: none; background: rgba(24,38,5,0.70);
-  -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0) calc(40px * 0), rgba(0,0,0,0.08) calc(40px * 0.2), rgba(0,0,0,0.32) calc(40px * 0.4), rgba(0,0,0,0.68) calc(40px * 0.6), rgba(0,0,0,0.92) calc(40px * 0.8), rgba(0,0,0,1) calc(40px * 1), rgba(0,0,0,1) calc(100% - 58px * 1), rgba(0,0,0,0.92) calc(100% - 58px * 0.8), rgba(0,0,0,0.68) calc(100% - 58px * 0.6), rgba(0,0,0,0.32) calc(100% - 58px * 0.4), rgba(0,0,0,0.08) calc(100% - 58px * 0.2), rgba(0,0,0,0) calc(100% - 58px * 0)), linear-gradient(180deg, rgba(0,0,0,0) calc(28px * 0), rgba(0,0,0,0.08) calc(28px * 0.2), rgba(0,0,0,0.32) calc(28px * 0.4), rgba(0,0,0,0.68) calc(28px * 0.6), rgba(0,0,0,0.92) calc(28px * 0.8), rgba(0,0,0,1) calc(28px * 1), rgba(0,0,0,1) calc(100% - 20px * 1), rgba(0,0,0,0.92) calc(100% - 20px * 0.8), rgba(0,0,0,0.68) calc(100% - 20px * 0.6), rgba(0,0,0,0.32) calc(100% - 20px * 0.4), rgba(0,0,0,0.08) calc(100% - 20px * 0.2), rgba(0,0,0,0) calc(100% - 20px * 0)); mask-image: linear-gradient(90deg, rgba(0,0,0,0) calc(40px * 0), rgba(0,0,0,0.08) calc(40px * 0.2), rgba(0,0,0,0.32) calc(40px * 0.4), rgba(0,0,0,0.68) calc(40px * 0.6), rgba(0,0,0,0.92) calc(40px * 0.8), rgba(0,0,0,1) calc(40px * 1), rgba(0,0,0,1) calc(100% - 58px * 1), rgba(0,0,0,0.92) calc(100% - 58px * 0.8), rgba(0,0,0,0.68) calc(100% - 58px * 0.6), rgba(0,0,0,0.32) calc(100% - 58px * 0.4), rgba(0,0,0,0.08) calc(100% - 58px * 0.2), rgba(0,0,0,0) calc(100% - 58px * 0)), linear-gradient(180deg, rgba(0,0,0,0) calc(28px * 0), rgba(0,0,0,0.08) calc(28px * 0.2), rgba(0,0,0,0.32) calc(28px * 0.4), rgba(0,0,0,0.68) calc(28px * 0.6), rgba(0,0,0,0.92) calc(28px * 0.8), rgba(0,0,0,1) calc(28px * 1), rgba(0,0,0,1) calc(100% - 20px * 1), rgba(0,0,0,0.92) calc(100% - 20px * 0.8), rgba(0,0,0,0.68) calc(100% - 20px * 0.6), rgba(0,0,0,0.32) calc(100% - 20px * 0.4), rgba(0,0,0,0.08) calc(100% - 20px * 0.2), rgba(0,0,0,0) calc(100% - 20px * 0)); -webkit-mask-composite: source-in; mask-composite: intersect;
 }
 /* Verde olivo: botones con borde dorado vivo */
 :root[data-tema="olivo"] :is(.btn-atras, .btn-menu, .btn-tamano, .btn-ir-verso-flotante) { border: var(--oro-borde-px) solid var(--oro-borde); }
@@ -907,20 +905,15 @@ nav .item { -webkit-tap-highlight-color: transparent; }   /* sin el recuadro azu
 :root[data-tema="tierra"] :is(.btn-atras, .btn-menu, .btn-tamano, .btn-ir-verso-flotante) {
   background-color: #45210F; background-image: url('texturas/piedra_tierra_oscura.webp'); background-size: 160px auto; background-position: center; background-repeat: no-repeat;
 }
-/* Tierra bíblica: imagen propia en el encabezado (cover, anclada a la derecha), sin velo sobre el paisaje */
+/* Tierra bíblica: imagen propia en el encabezado (alto fijo --paisaje-alto, no se escala con la franja), sin velo sobre el paisaje */
 :root[data-tema="tierra"] header:not(.hero)::before {
-  background-image: url('texturas/encabezado_tierra.webp'); background-size: cover; background-position: 50% 0; background-repeat: no-repeat;
+  background-image: url('texturas/encabezado_tierra.webp'); background-size: auto max(131px, 100%, 32.5vw); background-position: 50% 0; background-repeat: no-repeat;
 }
 /* Tierra bíblica: oscurecimiento difuso, sin contorno, SOLO detras del titulo y el subtitulo (sigue el tamano de su caja; las mascaras lo desvanecen por los 4 lados) */
 :root[data-tema="tierra"] header:not(.hero) > div:has(> #titulo-header) { position: relative; }
 :root[data-tema="tierra"] header:not(.hero) > div:has(> #titulo-header)::before {
   content: ''; position: absolute; top: -30px; left: -42px; right: -76px; bottom: calc(-1.4vh - 18px); z-index: -1; pointer-events: none; background: rgba(43,20,6,0.40);
   -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0) calc(48px * 0), rgba(0,0,0,0.08) calc(48px * 0.2), rgba(0,0,0,0.32) calc(48px * 0.4), rgba(0,0,0,0.68) calc(48px * 0.6), rgba(0,0,0,0.92) calc(48px * 0.8), rgba(0,0,0,1) calc(48px * 1), rgba(0,0,0,1) calc(100% - 80px * 1), rgba(0,0,0,0.92) calc(100% - 80px * 0.8), rgba(0,0,0,0.68) calc(100% - 80px * 0.6), rgba(0,0,0,0.32) calc(100% - 80px * 0.4), rgba(0,0,0,0.08) calc(100% - 80px * 0.2), rgba(0,0,0,0) calc(100% - 80px * 0)), linear-gradient(180deg, rgba(0,0,0,0) calc(38px * 0), rgba(0,0,0,0.08) calc(38px * 0.2), rgba(0,0,0,0.32) calc(38px * 0.4), rgba(0,0,0,0.68) calc(38px * 0.6), rgba(0,0,0,0.92) calc(38px * 0.8), rgba(0,0,0,1) calc(38px * 1), rgba(0,0,0,1) calc(100% - calc(1.4vh + 18px + 6px) * 1), rgba(0,0,0,0.92) calc(100% - calc(1.4vh + 18px + 6px) * 0.8), rgba(0,0,0,0.68) calc(100% - calc(1.4vh + 18px + 6px) * 0.6), rgba(0,0,0,0.32) calc(100% - calc(1.4vh + 18px + 6px) * 0.4), rgba(0,0,0,0.08) calc(100% - calc(1.4vh + 18px + 6px) * 0.2), rgba(0,0,0,0) calc(100% - calc(1.4vh + 18px + 6px) * 0)); mask-image: linear-gradient(90deg, rgba(0,0,0,0) calc(48px * 0), rgba(0,0,0,0.08) calc(48px * 0.2), rgba(0,0,0,0.32) calc(48px * 0.4), rgba(0,0,0,0.68) calc(48px * 0.6), rgba(0,0,0,0.92) calc(48px * 0.8), rgba(0,0,0,1) calc(48px * 1), rgba(0,0,0,1) calc(100% - 80px * 1), rgba(0,0,0,0.92) calc(100% - 80px * 0.8), rgba(0,0,0,0.68) calc(100% - 80px * 0.6), rgba(0,0,0,0.32) calc(100% - 80px * 0.4), rgba(0,0,0,0.08) calc(100% - 80px * 0.2), rgba(0,0,0,0) calc(100% - 80px * 0)), linear-gradient(180deg, rgba(0,0,0,0) calc(38px * 0), rgba(0,0,0,0.08) calc(38px * 0.2), rgba(0,0,0,0.32) calc(38px * 0.4), rgba(0,0,0,0.68) calc(38px * 0.6), rgba(0,0,0,0.92) calc(38px * 0.8), rgba(0,0,0,1) calc(38px * 1), rgba(0,0,0,1) calc(100% - calc(1.4vh + 18px + 6px) * 1), rgba(0,0,0,0.92) calc(100% - calc(1.4vh + 18px + 6px) * 0.8), rgba(0,0,0,0.68) calc(100% - calc(1.4vh + 18px + 6px) * 0.6), rgba(0,0,0,0.32) calc(100% - calc(1.4vh + 18px + 6px) * 0.4), rgba(0,0,0,0.08) calc(100% - calc(1.4vh + 18px + 6px) * 0.2), rgba(0,0,0,0) calc(100% - calc(1.4vh + 18px + 6px) * 0)); -webkit-mask-composite: source-in; mask-composite: intersect;
-}
-/* Tierra bíblica: los titulos largos sobresalen de la caja: llevan su propio velo */
-:root[data-tema="tierra"] header:not(.hero) #titulo-header.titulo-ancho::before {
-  content: ''; position: absolute; top: -22px; left: -34px; right: -56px; bottom: -16px; z-index: -1; pointer-events: none; background: rgba(43,20,6,0.20);
-  -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0) calc(40px * 0), rgba(0,0,0,0.08) calc(40px * 0.2), rgba(0,0,0,0.32) calc(40px * 0.4), rgba(0,0,0,0.68) calc(40px * 0.6), rgba(0,0,0,0.92) calc(40px * 0.8), rgba(0,0,0,1) calc(40px * 1), rgba(0,0,0,1) calc(100% - 58px * 1), rgba(0,0,0,0.92) calc(100% - 58px * 0.8), rgba(0,0,0,0.68) calc(100% - 58px * 0.6), rgba(0,0,0,0.32) calc(100% - 58px * 0.4), rgba(0,0,0,0.08) calc(100% - 58px * 0.2), rgba(0,0,0,0) calc(100% - 58px * 0)), linear-gradient(180deg, rgba(0,0,0,0) calc(28px * 0), rgba(0,0,0,0.08) calc(28px * 0.2), rgba(0,0,0,0.32) calc(28px * 0.4), rgba(0,0,0,0.68) calc(28px * 0.6), rgba(0,0,0,0.92) calc(28px * 0.8), rgba(0,0,0,1) calc(28px * 1), rgba(0,0,0,1) calc(100% - 20px * 1), rgba(0,0,0,0.92) calc(100% - 20px * 0.8), rgba(0,0,0,0.68) calc(100% - 20px * 0.6), rgba(0,0,0,0.32) calc(100% - 20px * 0.4), rgba(0,0,0,0.08) calc(100% - 20px * 0.2), rgba(0,0,0,0) calc(100% - 20px * 0)); mask-image: linear-gradient(90deg, rgba(0,0,0,0) calc(40px * 0), rgba(0,0,0,0.08) calc(40px * 0.2), rgba(0,0,0,0.32) calc(40px * 0.4), rgba(0,0,0,0.68) calc(40px * 0.6), rgba(0,0,0,0.92) calc(40px * 0.8), rgba(0,0,0,1) calc(40px * 1), rgba(0,0,0,1) calc(100% - 58px * 1), rgba(0,0,0,0.92) calc(100% - 58px * 0.8), rgba(0,0,0,0.68) calc(100% - 58px * 0.6), rgba(0,0,0,0.32) calc(100% - 58px * 0.4), rgba(0,0,0,0.08) calc(100% - 58px * 0.2), rgba(0,0,0,0) calc(100% - 58px * 0)), linear-gradient(180deg, rgba(0,0,0,0) calc(28px * 0), rgba(0,0,0,0.08) calc(28px * 0.2), rgba(0,0,0,0.32) calc(28px * 0.4), rgba(0,0,0,0.68) calc(28px * 0.6), rgba(0,0,0,0.92) calc(28px * 0.8), rgba(0,0,0,1) calc(28px * 1), rgba(0,0,0,1) calc(100% - 20px * 1), rgba(0,0,0,0.92) calc(100% - 20px * 0.8), rgba(0,0,0,0.68) calc(100% - 20px * 0.6), rgba(0,0,0,0.32) calc(100% - 20px * 0.4), rgba(0,0,0,0.08) calc(100% - 20px * 0.2), rgba(0,0,0,0) calc(100% - 20px * 0)); -webkit-mask-composite: source-in; mask-composite: intersect;
 }
 /* Tierra bíblica: botones con borde dorado vivo */
 :root[data-tema="tierra"] :is(.btn-atras, .btn-menu, .btn-tamano, .btn-ir-verso-flotante) { border: var(--oro-borde-px) solid var(--oro-borde); }

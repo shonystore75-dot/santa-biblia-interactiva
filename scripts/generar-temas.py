@@ -24,12 +24,17 @@ def triple(h): return ','.join(str(v) for v in rgb(h))
 PALETA_POR_DEFECTO='turquesa'
 # Titulo y subtitulo del encabezado: UN SOLO ajuste para las 9 paletas (no repetirlo paleta por paleta).
 TITULO_SUBIR=18    # px que sube el bloque titulo/subtitulo
-TITULO_EXTRA=3     # px que los titulos largos pueden subir ademas, junto a los botones (temas.js usa la mitad si llevan tilde)
 # Botones del encabezado (flecha y menu): UNA sola posicion y tamano para las 9 paletas y todas las pantallas (2026-12-02).
+# Franja superior de las pantallas interiores (todas las paletas)
+FRANJA_EXTRA=72        # px bajo --btn-top: alto minimo compartido (110,4 px en el Xiaomi); crece solo si el texto no cabe
+FRANJA_RELLENO=8       # px bajo el subtitulo cuando la franja crece
+FRANJA_FILA_EXTRA=24   # px que Leer mide de mas por la fila de botones (temas.js lo recalcula si el texto la agranda)
+PAISAJE_OLIVO=163      # px: alto fijo del dibujo del encabezado (no se escala con la franja)
+PAISAJE_TIERRA=131
 BTN_MENU=43        # px, lado del menu hamburguesa (Inicio incluido)
 BTN_ATRAS=38       # px, lado de la flecha de retroceso (queda centrada con el menu)
 BTN_BORDE_X='5vw'  # margen lateral de ambos botones
-# Excepciones SOLO donde el dibujo del encabezado lo exija; cada una se documenta en PROJECT_STATUS.md. Claves: titulo_subir, titulo_extra
+# Excepciones SOLO donde el dibujo del encabezado lo exija; cada una se documenta en PROJECT_STATUS.md. Clave: titulo_subir
 TITULO_EXCEPCIONES={
 # (hoy ninguna)
 }
@@ -88,15 +93,15 @@ REAL={
 # Verde olivo: el encabezado tiene su propia imagen (paisaje, anclado a la derecha) con un degradado oscuro a la izquierda; la barra es una imagen estirada (sin mosaico)
 'olivo':dict(cuero='texturas/barra_olivo.webp',papel='texturas/papel_olivo.webp',boton='texturas/piedra_olivo_oscura.webp',   # media #354609 / #FEF1D6 / #213004
              i_cuero=1.0,i_papel=0.7,velo_tarjeta=0.65,tam_cuero='100% 100%',rep_cuero='no-repeat',pos_barra='center',tam_papel='512px auto',rep_fondo='repeat',tam_tarjeta='512px auto',rep_tarjeta='repeat',
-             tam_boton='160px auto',color_boton='#213004',tinte='none',encabezado='texturas/encabezado_olivo.webp',pos_imagen_encabezado='85% 0',tam_imagen_encabezado='auto 140%',
+             tam_boton='160px auto',color_boton='#213004',tinte='none',encabezado='texturas/encabezado_olivo.webp',pos_imagen_encabezado='85% 0',tam_imagen_encabezado='auto max(%dpx, 100%%)'%PAISAJE_OLIVO,
              velo_texto='rgba(24,38,5,0.70)',velo_bajo='0px',
              android='texturas/piedra_olivo_android.webp',
              borde_fondo='linear-gradient(90deg, rgba(236,190,84,0.30) 0%, rgba(236,190,84,0) 16%, rgba(236,190,84,0) 84%, rgba(236,190,84,0.30) 100%)'),
 # Tierra biblica: igual que Verde olivo (paisaje en el encabezado, halo solo tras el titulo, barra y piedra arenisca tras los botones de Android)
 'tierra':dict(cuero='texturas/piedra_tierra_franja.webp',papel='texturas/papel_tierra.webp',boton='texturas/piedra_tierra_oscura.webp',   # piedra de la franja: scripts/generar-franja-tierra.py
              i_cuero=1.0,i_papel=0.7,velo_tarjeta=0.65,tam_cuero='max(104%, 390px) auto',rep_cuero='no-repeat',pos_barra='center',franja=True,tam_papel='512px auto',rep_fondo='repeat',tam_tarjeta='512px auto',rep_tarjeta='repeat',
-             tam_boton='160px auto',color_boton='#45210F',tinte='none',encabezado='texturas/encabezado_tierra.webp',pos_imagen_encabezado='50% 0',tam_imagen_encabezado='cover',
-             velo_texto='rgba(43,20,6,0.40)',velo_largo='rgba(43,20,6,0.20)',   # velo aclarado (antes 0,74); el de los titulos largos se suma al de la caja: 0,52 en total
+             tam_boton='160px auto',color_boton='#45210F',tinte='none',encabezado='texturas/encabezado_tierra.webp',pos_imagen_encabezado='50% 0',tam_imagen_encabezado='auto max(%dpx, 100%%, 32.5vw)'%PAISAJE_TIERRA,
+             velo_texto='rgba(43,20,6,0.40)',
              sombra_titulo='0 1px 2px rgba(24,10,2,1), 0 0 3px rgba(24,10,2,1), 0 0 7px rgba(24,10,2,0.90)',   # con el velo claro, la legibilidad la dan estas sombras de letra
              sombra_sub='0 1px 2px rgba(0,0,0,0.90), 0 0 2px rgba(24,10,2,1), 0 0 3px rgba(24,10,2,1), 0 0 7px rgba(24,10,2,0.90)',color_sub='#FFE6A3',
              velo_bajo='18px',   # velo_bajo: lo que el titulo esta subido (hueco extra hasta el borde del encabezado)
@@ -198,21 +203,25 @@ def reglas_botones():
 ''' % (BTN_MENU,BTN_ATRAS,BTN_BORDE_X)
 def reglas_titulo():
     """posicion del titulo del encabezado: la regla compartida y, despues, las excepciones por paleta"""
-    o=['''/* ===== Titulo del encabezado (con su subtitulo): sube lo mismo en todas las paletas (TITULO_SUBIR en generar-temas.py).
-   Los titulos que no caben en su columna (temas.js les pone .titulo-ancho) se quedan en una linea y pasan POR ENCIMA de los botones de buscar y A-/A+ ===== */
-:root header:not(.hero) > div:has(> #titulo-header) { position: relative; top: -%dpx; --subir-extra: %dpx; min-width: 0; }
-'''%(TITULO_SUBIR,TITULO_EXTRA)]
+    o=['''/* ===== Franja superior (FRANJA_* en generar-temas.py): mismo alto minimo en todas las pantallas interiores y paletas ===== */
+:root { --franja-alto: calc(var(--btn-top) + %(franja)dpx); --franja-relleno: %(relleno)dpx; --fila-extra: %(extra)dpx; --titulo-subir: %(subir)dpx; }
+:root header:not(.hero) { box-sizing: border-box; min-height: var(--franja-alto); padding-bottom: var(--franja-relleno); }
+/* Titulo y subtitulo: suben lo mismo en todas las paletas (TITULO_SUBIR). Titulo en una linea; temas.js reduce la letra hasta 15px y,
+   si aun no cabe, le pone .titulo-dos (dos lineas) */
+:root header:not(.hero) > div:has(> #titulo-header) { position: relative; margin-top: calc(-1 * var(--titulo-subir)); align-self: flex-start; flex: 1; min-width: 0; }
+:root header:not(.hero) #titulo-header { white-space: nowrap; }
+:root header:not(.hero) #titulo-header.titulo-dos { white-space: normal; line-height: 1.15; }
+''' % dict(franja=FRANJA_EXTRA, relleno=FRANJA_RELLENO, extra=FRANJA_FILA_EXTRA, subir=TITULO_SUBIR)]
     for nn,e in TITULO_EXCEPCIONES.items():
-        v=(nn,e.get('titulo_subir',TITULO_SUBIR),e.get('titulo_extra',TITULO_EXTRA))
-        o.append(''':root[data-tema="%s"] header:not(.hero) > div:has(> #titulo-header) { top: -%dpx; --subir-extra: %dpx; }
-''' % v)
+        o.append(''':root[data-tema="%s"] { --titulo-subir: %dpx; }
+''' % (nn,e.get('titulo_subir',TITULO_SUBIR)))
     o.append(reglas_listas_lectura_etiqueta())
     return ''.join(o)
 # Listas (Favoritos, Mapas, Oraciones, Historias): letra ligada a --base-verso y a la escala guardada, con tope
 LISTA_ESCALA_MAX=1.2
 LISTA_TITULO, LISTA_TEXTO, LISTA_REF = 0.95, 0.85, 0.75
 BTN_LECTURA=38          # px, lado de buscar y A-/A+ en la fila de Leer
-FILA_LECTURA=48         # px, alto de esa fila
+FILA_LECTURA=46         # px, alto de esa fila
 ETIQUETA_VERSICULO_X=56 # px desde el borde del recuadro: a la derecha de la llama
 
 def reglas_listas_lectura_etiqueta():
@@ -230,10 +239,11 @@ def reglas_listas_lectura_etiqueta():
    no empuje el texto; al ocultarse, el encabezado se acorta y la linea sube con el ===== */
 :root { --btn-lectura: %(btn)dpx; --fila-lectura-alto: %(fila)dpx; --fila-lectura-paso: 0.2s ease; }
 :root header:has(> .fila-lectura) { transition: padding-bottom var(--fila-lectura-paso), margin-bottom var(--fila-lectura-paso); }
-:root header:has(> .fila-lectura:not(.oculta)) { padding-bottom: calc(1.6vh + var(--fila-lectura-alto)); margin-bottom: calc(-1 * var(--fila-lectura-alto)); }
+:root header:has(> .fila-lectura:not(.oculta)) { padding-bottom: var(--fila-lectura-alto); margin-bottom: calc(-1 * var(--fila-extra)); }
+:root header:has(> .fila-lectura.oculta) { padding-bottom: calc(var(--fila-lectura-alto) - var(--fila-extra)); }
 /* la textura y el tinte miden siempre como con la fila abierta (oculta, solo se recortan): la imagen no cambia de tamano ni salta */
 :root header:has(> .fila-lectura)::before, :root header:has(> .fila-lectura)::after { clip-path: inset(0 0 0 0); transition: bottom var(--fila-lectura-paso), clip-path var(--fila-lectura-paso); }
-:root header:has(> .fila-lectura.oculta)::before, :root header:has(> .fila-lectura.oculta)::after { bottom: calc(-1 * var(--fila-lectura-alto)); clip-path: inset(0 0 var(--fila-lectura-alto) 0); }
+:root header:has(> .fila-lectura.oculta)::before, :root header:has(> .fila-lectura.oculta)::after { bottom: calc(-1 * var(--fila-extra)); clip-path: inset(0 0 var(--fila-extra) 0); }
 :root .fila-lectura { position: absolute; left: 0; right: 0; bottom: 0; height: var(--fila-lectura-alto); display: flex; align-items: center; justify-content: flex-end; padding: 0 var(--btn-borde-x);
   transition: opacity var(--fila-lectura-paso), visibility var(--fila-lectura-paso); }
 :root .fila-lectura.oculta { opacity: 0; visibility: hidden; }
@@ -242,10 +252,9 @@ def reglas_listas_lectura_etiqueta():
 :root .fila-lectura #tam-menos { font-size: 14px; }
 :root .fila-lectura #tam-mas { font-size: 16px; }
 :root .fila-lectura #btn-busqueda svg { width: 19px; height: 19px; }
-:root header:has(> .fila-lectura) ~ main { padding-top: calc(2vh + var(--fila-lectura-alto)); }
-:root header:not(.hero) > div.titulo-lectura:has(> #titulo-header) { top: 0; }
+:root header:has(> .fila-lectura) ~ main { padding-top: calc(2vh + var(--fila-extra)); }
 /* el menu sigue saliendo junto a su boton, no debajo de la fila */
-:root header:has(> .fila-lectura:not(.oculta)) .menu-principal { top: calc(100%% - var(--fila-lectura-alto)); }
+:root header:has(> .fila-lectura:not(.oculta)) .menu-principal { top: calc(100%% - var(--fila-extra)); }
 
 /* ===== Inicio: etiqueta «Versiculo de hoy» montada sobre el borde del recuadro, con el estilo de «Publicidad» ===== */
 :root { --etiqueta-versiculo-x: %(x)dpx; }
@@ -432,9 +441,7 @@ nav .item { -webkit-tap-highlight-color: transparent; }   /* sin el recuadro azu
 """)
     o.append(reglas_titulo())
     o.append(reglas_botones())
-    o.append(""":root header:not(.hero) #titulo-header.titulo-ancho { white-space: nowrap; width: max-content; position: relative; }
-
-/* ===== Numeros de versiculo (todas las paletas): letra serif de la app en negrita, sobre la linea, con subrayado dorado fino ===== */
+    o.append("""/* ===== Numeros de versiculo (todas las paletas): letra serif de la app en negrita, sobre la linea, con subrayado dorado fino ===== */
 :root .phone .verso .num { display: inline-block; font-family: 'Source Serif 4', serif; font-weight: 700; font-size: 0.86em; line-height: 1.1;
   vertical-align: baseline; color: var(--cita); padding: 0 1px 1px; margin-right: 6px; border-bottom: 1.5px solid var(--oro-borde); }
 
@@ -470,7 +477,7 @@ nav .item { -webkit-tap-highlight-color: transparent; }   /* sin el recuadro azu
 }
 """ % dict(dict(rep_tarjeta='no-repeat'),**dict(r,nn=nn,nombre=NOMBRES[nn])))
         if 'encabezado' in r:
-            o.append("""/* %(nombre)s: imagen propia en el encabezado (cover, anclada a la derecha), sin velo sobre el paisaje */
+            o.append("""/* %(nombre)s: imagen propia en el encabezado (alto fijo --paisaje-alto, no se escala con la franja), sin velo sobre el paisaje */
 :root[data-tema="%(nn)s"] header:not(.hero)::before {
   background-image: url('%(encabezado)s'); background-size: %(tam_imagen_encabezado)s; background-position: %(pos_imagen_encabezado)s; background-repeat: no-repeat;
 }
@@ -480,14 +487,9 @@ nav .item { -webkit-tap-highlight-color: transparent; }   /* sin el recuadro azu
   content: ''; position: absolute; top: -30px; left: -42px; right: -76px; bottom: calc(-1.4vh - %(velo_bajo)s); z-index: -1; pointer-events: none; background: %(velo_texto)s;
   %(mascara_bloque)s
 }
-/* %(nombre)s: los titulos largos sobresalen de la caja: llevan su propio velo */
-:root[data-tema="%(nn)s"] header:not(.hero) #titulo-header.titulo-ancho::before {
-  content: ''; position: absolute; top: -22px; left: -34px; right: -56px; bottom: -16px; z-index: -1; pointer-events: none; background: %(velo_largo)s;
-  %(mascara_titulo)s
-}
 /* %(nombre)s: botones con borde dorado vivo */
 :root[data-tema="%(nn)s"] :is(.btn-atras, .btn-menu, .btn-tamano, .btn-ir-verso-flotante) { border: var(--oro-borde-px) solid var(--oro-borde); }
-""" % dict(dict(velo_largo=r['velo_texto']),**r,nn=nn,nombre=NOMBRES[nn],mascara_bloque=mascara(48,80,38,'calc(1.4vh + %s + 6px)'%r['velo_bajo']),mascara_titulo=mascara(40,58,28,'20px')))
+""" % dict(r,nn=nn,nombre=NOMBRES[nn],mascara_bloque=mascara(48,80,38,'calc(1.4vh + %s + 6px)'%r['velo_bajo'])))
         if 'sombra_sub' in r:
             o.append("""/* %(nombre)s: sombra fina en las letras del titulo y el subtitulo (el velo es claro) */
 :root[data-tema="%(nn)s"] header:not(.hero) #titulo-header { text-shadow: %(sombra_titulo)s; }

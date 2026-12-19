@@ -15,6 +15,7 @@ html[data-tema="ambar"]{--critico-fondo:#FFF3E5;--critico-barra:#93421D}
 .phone{background:var(--critico-fondo)}:where(header:not(.hero)),nav{background:var(--critico-barra)}
 </style>
 <script src="temas.js"></script>
+<script src="versiculo-dia.js"></script>
 <link rel="stylesheet" href="temas.css">
 
 <meta charset="UTF-8">
@@ -26,6 +27,12 @@ html[data-tema="ambar"]{--critico-fondo:#FFF3E5;--critico-barra:#93421D}
 
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* Espacios de Inicio (iguales en las 9 paletas): apretados para que quepa un versículo de 5 líneas sin empujar el carrusel */
+  :root { --inicio-hueco: 1vh; --versiculo-relleno-arriba: 1.1vh; --versiculo-relleno-abajo: 0.6vh; --seccion-titulo-margen: 0.4vh; }
+
+  /* Copia local de la letra del versículo: mide igual con o sin conexión (la elección del día depende de ello) */
+  @font-face { font-family: 'Versiculo Serif'; src: url('fuentes/source-serif-4-latin.woff2') format('woff2'); font-weight: 400 600; }
 
   html, body { height: 100%; }
 
@@ -61,7 +68,7 @@ html[data-tema="ambar"]{--critico-fondo:#FFF3E5;--critico-barra:#93421D}
 
   header {
     flex: 0 0 auto;
-    height: calc(clamp(180px, 30vh, 260px) - 34px + env(safe-area-inset-top));
+    height: calc(clamp(180px, 30vh, 260px) - 34px + env(safe-area-inset-top) - var(--recorte-hero, 0px));
     position: relative;
     overflow: hidden;
     background-image:
@@ -128,7 +135,7 @@ html[data-tema="ambar"]{--critico-fondo:#FFF3E5;--critico-barra:#93421D}
     scrollbar-color: rgba(var(--principal-rgb),0.65) rgba(var(--principal-rgb),0.08);
     display: flex;
     flex-direction: column;
-    gap: 2.2vh;
+    gap: var(--inicio-hueco);
     padding: 1.8vh 5vw calc(2.4vh + 16px);
     margin-top: -18px;
     position: relative;
@@ -154,7 +161,7 @@ html[data-tema="ambar"]{--critico-fondo:#FFF3E5;--critico-barra:#93421D}
     background: var(--tarjeta);
     border: var(--oro-borde-px) solid var(--borde-tarjeta);
     border-radius: 6px 22px 6px 22px;
-    padding: 1.5vh 4vw 1vh;
+    padding: var(--versiculo-relleno-arriba) 4vw var(--versiculo-relleno-abajo);
     position: relative;
     box-shadow: var(--sombra-tarjeta);
     border: var(--oro-borde-px) solid var(--borde-tarjeta);
@@ -175,6 +182,7 @@ html[data-tema="ambar"]{--critico-fondo:#FFF3E5;--critico-barra:#93421D}
   }
 
   .versiculo-texto {
+    font-family: 'Versiculo Serif', 'Source Serif 4', serif;
     font-size: clamp(12px, 3.2vh, 15.5px);
     line-height: 1.4;
     padding-top: 4px;
@@ -196,7 +204,7 @@ html[data-tema="ambar"]{--critico-fondo:#FFF3E5;--critico-barra:#93421D}
     letter-spacing: 2px;
     text-transform: uppercase;
     color: var(--cita);
-    margin-bottom: 1vh;
+    margin-bottom: var(--seccion-titulo-margen);
     display: flex;
     align-items: center;
     gap: 8px;
@@ -769,35 +777,25 @@ html[data-tema="ambar"]{--critico-fondo:#FFF3E5;--critico-barra:#93421D}
   </div>
 
 <script>
+  // El versículo del día se elige en versiculo-dia.js según lo que quepa sin empujar el carrusel
   async function cargarVersiculoDelDia() {
-    const textoEl = document.getElementById('versiculo-texto');
-    const refEl = document.getElementById('versiculo-ref');
     try {
-      const [versiculos, indice] = await Promise.all([
-        fetch('versiculos-dia.json').then(r => r.json()),
-        fetch('indice.json').then(r => r.json())
-      ]);
-
-      const hoy = new Date();
-      const inicioAnio = new Date(hoy.getFullYear(), 0, 0);
-      const diaDelAnio = Math.floor((hoy - inicioAnio) / 86400000);
-      const elegido = versiculos[diaDelAnio % versiculos.length];
-
-      const datosLibro = await fetch(`libro-${elegido.libro}.json`).then(r => r.json());
-      const capitulo = datosLibro.find(c => c.c === elegido.capitulo);
-      const verso = capitulo.v.find(v => v[0] === elegido.versiculo);
-
-      const libroInfo = indice.find(l => l.id === elegido.libro);
-      const nombreLibro = (libroInfo ? libroInfo.nombre : elegido.libro).toUpperCase();
-
-      const matchEncabezado = verso[1].match(/^(<em>.*?<\/em>)\s*/);
-      textoEl.innerHTML = matchEncabezado ? verso[1].slice(matchEncabezado[0].length) : verso[1];
-      refEl.textContent = `${nombreLibro} ${elegido.capitulo}:${elegido.versiculo}`;
-    } catch (e) {
-      textoEl.textContent = 'Lámpara es a mis pies tu palabra, y lumbrera a mi camino.';
-      refEl.textContent = 'SALMOS 119:105';
-    }
+      await VersiculoDelDia.poner({
+        texto: document.getElementById('versiculo-texto'),
+        referencia: document.getElementById('versiculo-ref'),
+        zona: document.querySelector('main'),
+        limite: document.getElementById('escenario-rollos'),
+        encabezado: document.querySelector('header.hero'),
+        contenidoEncabezado: document.querySelector('.header-contenido'),
+      });
+    } catch (e) {}   // queda el versículo escrito en la página (Salmos 119:105)
   }
+
+  // Si cambia el espacio disponible (tamaño de ventana, letra del sistema o paleta) se vuelve a elegir
+  let esperaVersiculo = 0;
+  function repetirVersiculo() { clearTimeout(esperaVersiculo); esperaVersiculo = setTimeout(cargarVersiculoDelDia, 150); }
+  window.addEventListener('resize', repetirVersiculo);
+  new MutationObserver(repetirVersiculo).observe(document.documentElement, { attributes: true, attributeFilter: ['data-tema'] });
 
   function obtenerTarjetaLeer() {
     try {
