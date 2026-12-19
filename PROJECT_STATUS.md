@@ -357,3 +357,18 @@ Valores compartidos en `scripts/generar-temas.py` (`LISTA_*`, `BTN_LECTURA`, `FI
 - Si faltan líneas, la imagen del encabezado de Inicio se acorta solo lo necesario, con tope de 64 px (`RECORTE_MAX`). En el Xiaomi no se recorta.
 - **Límite conocido:** a 320×640 quedan pocos versículos con letra 1,2 (8) y 1,4 (1, se repite a diario).
 - **Pendiente (ya ocurría):** en Inicio, a 320 px o con letra grande, el botón de menú pisa el título «Santa Biblia 2026».
+
+## Textos pequeños y frase de Inicio (2026-12-19, aprobado por Diego)
+- Tamaños en `LETRAS` (`scripts/generar-temas.py`), como variables `--letra-*` para las 9 paletas. Son px base; el teléfono los amplía con su letra de sistema. Mínimo del texto secundario: 11 px.
+- `temas.js` ajusta por medición: el subtítulo cierra su espaciado entre letras antes de agrandar la franja (en Leer además se reduce hasta caber); la frase y las pestañas van en una línea.
+- Frase nueva en Inicio y en Acerca de: «Descubre el camino, la verdad y la vida».
+- Botones A− / A+ del Glosario: 34 px (`BTN_GLOSARIO`). Los de Leer siguen en 38 px.
+- `FRANJA_RELLENO` pasa de 8 a 6 px.
+
+**Excepciones**
+- **Marfil:** la frase de Inicio lleva halo oscuro (`--halo-frase: #1A100B`); su halo de barra es claro y la frase también.
+- **Acerca de:** la frase lleva el mismo estilo de letra que en Inicio, pero sobre el papel: color de la página y sin halo.
+- **Pantallas angostas o letra grande:** el título «Santa Biblia 2026» y «Basada en la Biblia…» se reducen solo lo necesario para no tocar el menú (mínimos 14 y 9,5 px de pantalla); «Basada…» puede quedar más pequeña que antes. Esto resuelve el pendiente del menú anotado arriba.
+- **Tierra a 320 px:** la barra conserva 9,5 px para que «Favoritos» no toque el marco.
+- **Leer:** a 320 px, o con letra grande, el subtítulo «Reina Valera 1909 · Edición 2026» queda en dos líneas.
+- **Glosario:** a 360 px con letra 1,4 la franja crece unos 16 px.

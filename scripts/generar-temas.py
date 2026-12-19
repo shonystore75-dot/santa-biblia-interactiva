@@ -27,7 +27,7 @@ TITULO_SUBIR=18    # px que sube el bloque titulo/subtitulo
 # Botones del encabezado (flecha y menu): UNA sola posicion y tamano para las 9 paletas y todas las pantallas (2026-12-02).
 # Franja superior de las pantallas interiores (todas las paletas)
 FRANJA_EXTRA=72        # px bajo --btn-top: alto minimo compartido (110,4 px en el Xiaomi); crece solo si el texto no cabe
-FRANJA_RELLENO=8       # px bajo el subtitulo cuando la franja crece
+FRANJA_RELLENO=6       # px bajo el subtitulo cuando la franja crece
 FRANJA_FILA_EXTRA=24   # px que Leer mide de mas por la fila de botones (temas.js lo recalcula si el texto la agranda)
 PAISAJE_OLIVO=163      # px: alto fijo del dibujo del encabezado (no se escala con la franja)
 PAISAJE_TIERRA=131
@@ -262,6 +262,39 @@ def reglas_listas_lectura_etiqueta():
 /* excepcion solo Nocturna: borde dorado, porque su fondo casi se confunde con la pagina */
 :root[data-tema="nocturna"] .phone .etiqueta-versiculo { border: var(--oro-borde-px) solid var(--oro-borde); padding: 1px 7px; }
 ''' % dict(max=LISTA_ESCALA_MAX, tit=LISTA_TITULO, txt=LISTA_TEXTO, ref=LISTA_REF, btn=BTN_LECTURA, fila=FILA_LECTURA, x=ETIQUETA_VERSICULO_X)
+
+# Letras pequenas (px base; el telefono las amplia con su letra de sistema). Minimo del texto secundario: 11 px
+LETRAS={'sub':11,'sub-min':10,'nota':12,'nota-min':9.5,'titulo-inicio-min':14,'frase':12,'frase-min':9,'etiqueta':10.25,
+        'rotulo':12,'nav':11.5,'boton':13,'boton-min':12,'texto-min':11,'aviso':12.5,'parrafo':14}
+BTN_GLOSARIO=34        # px, lado de A- / A+ del Glosario (los de Leer miden BTN_LECTURA)
+
+def reglas_letras():
+    return '''
+/* ===== Letras pequenas (LETRAS en generar-temas.py), iguales en las 9 paletas. Las variables -min son el tope al que temas.js
+   puede reducir un texto para que no se parta ni toque el menu (px de pantalla; la del subtitulo, px base) ===== */
+:root { %(vars)s; --btn-glosario: %(btn)dpx; --halo-frase: var(--halo-sub); }
+/* excepcion Marfil: su halo de barra es claro y la frase de Inicio tambien, asi que la frase lleva halo oscuro */
+:root[data-tema="marfil"] { --halo-frase: #1A100B; }
+:root header:not(.hero) #subtitulo-header { font-size: var(--letra-sub); line-height: 1.15; margin-top: 1px; }
+:root header.hero .version-nota { font-size: var(--letra-nota); }
+:root header.hero .subtitulo { font-size: var(--letra-frase); font-weight: 500;
+  text-shadow: 0 0 1px var(--halo-frase), 0 0 2px var(--halo-frase), 0 0 3px var(--halo-frase), 0 0 4px var(--halo-frase), 0 0 5px var(--halo-frase), 0 0 6px var(--halo-frase), 0 0 8px var(--halo-frase), 0 0 10px var(--halo-frase), 0 0 14px var(--halo-frase); }
+/* la misma frase en Acerca de: igual que en Inicio, pero sobre el papel (color de la pagina y sin halo) */
+:root .bloque-insignia .lema { font-size: var(--letra-frase); font-style: italic; font-weight: 500; }
+:root .phone .etiqueta-versiculo { font-size: var(--letra-etiqueta); line-height: 12px; }
+:root .phone .versiculo-ref, :root .phone main .bloque-seccion > .seccion-titulo { font-size: var(--letra-rotulo); }
+:root .phone nav .item { font-size: var(--letra-nav); }
+:root .phone .tab, :root .phone .pestana, :root .phone .tab-legal { font-size: var(--letra-boton); letter-spacing: 0; padding-left: 3px; padding-right: 3px; white-space: nowrap; }
+:root .phone .btn-copiar-lista { font-size: var(--letra-boton); }
+:root .phone .fecha-actualizacion { font-size: var(--letra-texto-min); letter-spacing: 0; }
+:root .phone .aviso-provisional { font-size: var(--letra-aviso); }
+:root .phone .seccion-legal p, :root .phone .seccion-legal li { font-size: var(--letra-parrafo); }
+:root header > .control-tamano .btn-tamano { width: var(--btn-glosario); height: var(--btn-glosario); }
+:root header > .control-tamano #tam-menos { font-size: var(--letra-boton); }
+:root header > .control-tamano #tam-mas { font-size: 15px; }
+/* excepcion Tierra en telefonos muy angostos: se conserva su letra de barra para que FAVORITOS no toque el marco */
+@media (max-width: 340px) { :root[data-tema="tierra"] .phone nav .item { font-size: 9.5px; } }
+''' % dict(vars='; '.join('--letra-%s: %gpx'%kv for kv in LETRAS.items()), btn=BTN_GLOSARIO)
 
 def css():
     o=['/* GENERADO por scripts/generar-temas.py: no editar a mano. 9 paletas; la de por defecto es Turquesa renovacion. */\n']
@@ -504,6 +537,7 @@ nav .item { -webkit-tap-highlight-color: transparent; }   /* sin el recuadro azu
 """ % dict(dict(material_android='piedra verde',sombra_android='24,38,5'),**dict(r,nn=nn,nombre=NOMBRES[nn])))
         if r.get('franja'):
             o.append(FRANJA % dict(nn=nn,nombre=NOMBRES[nn]))
+    o.append(reglas_letras())   # al final: gana a las reglas de barra de cada paleta
     return ''.join(o).replace('@@VELO@@',str(VELO_HERO)).replace('@@LINEA_PX@@',ORO_LINEA_PX).replace('@@BORDE_PX@@',ORO_BORDE_PX).replace('@@MARCO_LINEA_PX@@',ORO_MARCO_LINEA_PX)
 
 # Franja inferior de una sola superficie de piedra (barra de la app + zona de Android) con la barra enmarcada en oro.

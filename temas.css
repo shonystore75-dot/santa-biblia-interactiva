@@ -774,7 +774,7 @@ nav .item { -webkit-tap-highlight-color: transparent; }   /* sin el recuadro azu
 :root .contenido-ads .marcador-sub { font-size: 9px; line-height: 1.3; }
 
 /* ===== Franja superior (FRANJA_* en generar-temas.py): mismo alto minimo en todas las pantallas interiores y paletas ===== */
-:root { --franja-alto: calc(var(--btn-top) + 72px); --franja-relleno: 8px; --fila-extra: 24px; --titulo-subir: 18px; }
+:root { --franja-alto: calc(var(--btn-top) + 72px); --franja-relleno: 6px; --fila-extra: 24px; --titulo-subir: 18px; }
 :root header:not(.hero) { box-sizing: border-box; min-height: var(--franja-alto); padding-bottom: var(--franja-relleno); }
 /* Titulo y subtitulo: suben lo mismo en todas las paletas (TITULO_SUBIR). Titulo en una linea; temas.js reduce la letra hasta 15px y,
    si aun no cabe, le pone .titulo-dos (dos lineas) */
@@ -945,3 +945,28 @@ nav .item { -webkit-tap-highlight-color: transparent; }   /* sin el recuadro azu
 /* iconos dorados directamente sobre la piedra (sin placa), un poco mayores */
 :root[data-tema="tierra"] nav .item .icono-nav::before { display: none; }
 :root[data-tema="tierra"] nav .item .icono-nav::after { width: 50px; height: 50px; filter: drop-shadow(0 1px 1px rgba(24,10,2,1)) drop-shadow(0 0 3px rgba(24,10,2,0.8)); }
+
+/* ===== Letras pequenas (LETRAS en generar-temas.py), iguales en las 9 paletas. Las variables -min son el tope al que temas.js
+   puede reducir un texto para que no se parta ni toque el menu (px de pantalla; la del subtitulo, px base) ===== */
+:root { --letra-sub: 11px; --letra-sub-min: 10px; --letra-nota: 12px; --letra-nota-min: 9.5px; --letra-titulo-inicio-min: 14px; --letra-frase: 12px; --letra-frase-min: 9px; --letra-etiqueta: 10.25px; --letra-rotulo: 12px; --letra-nav: 11.5px; --letra-boton: 13px; --letra-boton-min: 12px; --letra-texto-min: 11px; --letra-aviso: 12.5px; --letra-parrafo: 14px; --btn-glosario: 34px; --halo-frase: var(--halo-sub); }
+/* excepcion Marfil: su halo de barra es claro y la frase de Inicio tambien, asi que la frase lleva halo oscuro */
+:root[data-tema="marfil"] { --halo-frase: #1A100B; }
+:root header:not(.hero) #subtitulo-header { font-size: var(--letra-sub); line-height: 1.15; margin-top: 1px; }
+:root header.hero .version-nota { font-size: var(--letra-nota); }
+:root header.hero .subtitulo { font-size: var(--letra-frase); font-weight: 500;
+  text-shadow: 0 0 1px var(--halo-frase), 0 0 2px var(--halo-frase), 0 0 3px var(--halo-frase), 0 0 4px var(--halo-frase), 0 0 5px var(--halo-frase), 0 0 6px var(--halo-frase), 0 0 8px var(--halo-frase), 0 0 10px var(--halo-frase), 0 0 14px var(--halo-frase); }
+/* la misma frase en Acerca de: igual que en Inicio, pero sobre el papel (color de la pagina y sin halo) */
+:root .bloque-insignia .lema { font-size: var(--letra-frase); font-style: italic; font-weight: 500; }
+:root .phone .etiqueta-versiculo { font-size: var(--letra-etiqueta); line-height: 12px; }
+:root .phone .versiculo-ref, :root .phone main .bloque-seccion > .seccion-titulo { font-size: var(--letra-rotulo); }
+:root .phone nav .item { font-size: var(--letra-nav); }
+:root .phone .tab, :root .phone .pestana, :root .phone .tab-legal { font-size: var(--letra-boton); letter-spacing: 0; padding-left: 3px; padding-right: 3px; white-space: nowrap; }
+:root .phone .btn-copiar-lista { font-size: var(--letra-boton); }
+:root .phone .fecha-actualizacion { font-size: var(--letra-texto-min); letter-spacing: 0; }
+:root .phone .aviso-provisional { font-size: var(--letra-aviso); }
+:root .phone .seccion-legal p, :root .phone .seccion-legal li { font-size: var(--letra-parrafo); }
+:root header > .control-tamano .btn-tamano { width: var(--btn-glosario); height: var(--btn-glosario); }
+:root header > .control-tamano #tam-menos { font-size: var(--letra-boton); }
+:root header > .control-tamano #tam-mas { font-size: 15px; }
+/* excepcion Tierra en telefonos muy angostos: se conserva su letra de barra para que FAVORITOS no toque el marco */
+@media (max-width: 340px) { :root[data-tema="tierra"] .phone nav .item { font-size: 9.5px; } }

@@ -104,10 +104,76 @@
   // Titulos largos del encabezado ("Deuteronomio 28"): una sola linea, reduciendo la letra hasta 15px; si aun no cabe, dos
   // lineas (.titulo-dos). En Leer, ademas, se calcula cuanto mide de mas la franja con la fila de botones (--fila-extra).
   var LETRA_MINIMA_TITULO = 15;
+  // Factor con que el telefono amplia la letra: un tamano asignado en px se multiplica por el, asi que hay que dividirlo
+  function zoomLetra(el) {
+    var antes = el.style.fontSize; el.style.fontSize = '100px';
+    var z = (parseFloat(getComputedStyle(el).fontSize) / 100) || 1; el.style.fontSize = antes;
+    return z;
+  }
+  // Reduce la letra de un texto (desde la que le da el CSS) mientras 'sobra' sea cierto, sin bajar de 'tope' px de pantalla
+  function reducir(el, tope, sobra) {
+    var z = zoomLetra(el), px = parseFloat(getComputedStyle(el).fontSize);
+    while (px > tope && sobra()) { px = Math.max(tope, px - 0.25); el.style.fontSize = (px / z) + 'px'; }
+  }
+  function cajaTexto(el) { var r = document.createRange(); r.selectNodeContents(el); return r; }
+  function lineas(el) {
+    var altos = {};
+    Array.prototype.forEach.call(cajaTexto(el).getClientRects(), function (x) { if (x.width > 1) altos[Math.round(x.top)] = 1; });
+    return Object.keys(altos).length;
+  }
+  function minimo(nombre) { return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--letra-' + nombre + '-min')); }
+  // Se repite cuando cambia el ancho, la paleta o terminan de cargar las letras
+  function alCambiar(hacer) {
+    var pendiente = false;
+    function pedir() { if (!pendiente) { pendiente = true; requestAnimationFrame(function () { pendiente = false; hacer(); }); } }
+    window.addEventListener('resize', pedir);
+    new MutationObserver(pedir).observe(document.documentElement, { attributes: true, attributeFilter: ['data-tema'] });
+    if (document.fonts) { document.fonts.ready.then(hacer); if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', pedir); }
+    hacer();
+  }
+
+  // Inicio y Acerca de: la frase va en una sola linea. En Inicio, ademas, titulo y nota de la version se reducen solo donde
+  // hace falta para no tocar el menu. Pestanas: una linea. Todo parte del tamano del CSS y baja hasta su minimo
+  document.addEventListener('DOMContentLoaded', function () {
+    var frase = document.querySelector('header.hero .subtitulo, .bloque-insignia .lema');
+    var menu = document.querySelector('header.hero') && document.getElementById('btn-menu');
+    var pestanas = document.querySelectorAll('.tab, .pestana, .tab-legal');
+    if (!frase && !pestanas.length) return;
+    alCambiar(function () {
+      if (frase) {
+        frase.style.fontSize = ''; frase.style.whiteSpace = 'nowrap';
+        reducir(frase, minimo('frase'), function () { return cajaTexto(frase).getBoundingClientRect().width > frase.parentElement.clientWidth - 16; });
+      }
+      if (menu) {
+        [['header.hero h1', 'titulo-inicio'], ['header.hero .version-nota', 'nota']].forEach(function (par) {
+          var el = document.querySelector(par[0]); if (!el) return;
+          el.style.fontSize = ''; el.style.whiteSpace = 'nowrap';
+          reducir(el, minimo(par[1]), function () {
+            var a = cajaTexto(el).getBoundingClientRect(), m = menu.getBoundingClientRect();
+            return (a.right > m.left - 2 && a.top < m.bottom && a.bottom > m.top) || a.width > el.parentElement.clientWidth - 8;
+          });
+        });
+      }
+      Array.prototype.forEach.call(pestanas, function (t) {
+        t.style.fontSize = '';
+        reducir(t, minimo('boton'), function () { return t.scrollWidth > t.clientWidth; });
+      });
+    });
+  });
+
   document.addEventListener('DOMContentLoaded', function () {
     var t = document.getElementById('titulo-header');
     if (!t) return;
     var bloque = t.parentElement, cabecera = t.closest('header'), pendiente = false;
+    var s = document.getElementById('subtitulo-header');
+    // Subtitulo: primero se cierra el espaciado entre letras (la franja no crece por el); en Leer, ademas, se reduce hasta caber en una linea
+    function ajustarSubtitulo() {
+      if (!s) return;
+      s.style.fontSize = ''; s.style.letterSpacing = '0px';
+      if (cabecera.querySelector('.fila-lectura')) reducir(s, minimo('sub') * zoomLetra(s), function () { return lineas(s) > 1; });
+      var n = lineas(s);
+      [1, 0.75, 0.5, 0.25, 0].some(function (e) { s.style.letterSpacing = e + 'px'; return lineas(s) === n; });
+    }
     function ajustar() {
       pendiente = false;
       t.classList.remove('titulo-dos'); t.style.fontSize = '';
@@ -123,6 +189,7 @@
         }
         if (t.scrollWidth > t.clientWidth) t.classList.add('titulo-dos');
       }
+      ajustarSubtitulo();
       medirFila();
     }
     function medirFila() {
@@ -136,6 +203,7 @@
     }
     function pedir() { if (!pendiente) { pendiente = true; requestAnimationFrame(ajustar); } }
     new MutationObserver(ajustar).observe(t, { childList: true, characterData: true, subtree: true });
+    if (s) new MutationObserver(ajustar).observe(s, { childList: true, characterData: true, subtree: true });
     window.addEventListener('resize', pedir);
     new MutationObserver(pedir).observe(document.documentElement, { attributes: true, attributeFilter: ['data-tema'] });
     if (document.fonts) { document.fonts.ready.then(ajustar); if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', pedir); }
