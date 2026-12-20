@@ -372,3 +372,5 @@ Valores compartidos en `scripts/generar-temas.py` (`LISTA_*`, `BTN_LECTURA`, `FI
 - **Tierra a 320 px:** la barra conserva 9,5 px para que «Favoritos» no toque el marco.
 - **Leer:** a 320 px, o con letra grande, el subtítulo «Reina Valera 1909 · Edición 2026» queda en dos líneas.
 - **Glosario:** a 360 px con letra 1,4 la franja crece unos 16 px.
+
+**Contadores de búsqueda:** «N coincidencias» / «1 coincidencia» / «Sin coincidencias» en Glosario (solo mientras se busca) y en la búsqueda de Leer, con el mismo estilo (`--fuente-contador`, `--factor-contador`; mínimo `--letra-texto-min`). En Leer cuenta versículos que contienen lo buscado.

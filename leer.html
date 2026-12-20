@@ -163,13 +163,6 @@ html[data-tema="ambar"]{--critico-fondo:#FFF3E5;--critico-barra:#93421D}
     color: var(--cita);
     margin-bottom: 1.6vh;
   }
-  .sin-resultados {
-    font-family: 'Source Serif 4', serif;
-    font-size: 14px;
-    color: var(--cita);
-    text-align: center;
-    padding: 3vh 0;
-  }
   .lista-grupos-busqueda {
     display: flex;
     flex-direction: column;
@@ -1428,12 +1421,12 @@ html[data-tema="ambar"]{--critico-fondo:#FFF3E5;--critico-barra:#93421D}
     const { consulta, palabras, grupos, totalGeneral } = busquedaUltima;
 
     if (grupos.length === 0) {
-      cont.innerHTML = `<div class="sin-resultados">Sin resultados para "${consulta}".</div>`;
+      cont.innerHTML = '<div class="resumen-busqueda">Sin coincidencias</div>';
       return;
     }
 
     cont.innerHTML = `
-      <div class="resumen-busqueda">${totalGeneral} resultado${totalGeneral===1?'':'s'} en ${grupos.length} libro${grupos.length===1?'':'s'}</div>
+      <div class="resumen-busqueda">${totalGeneral} coincidencia${totalGeneral===1?'':'s'}</div>
       <div class="lista-grupos-busqueda">
         ${grupos.map(g => `
           <div class="grupo-busqueda">

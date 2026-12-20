@@ -460,7 +460,10 @@ nav .item { -webkit-tap-highlight-color: transparent; }   /* sin el recuadro azu
 :root .caja-busqueda-glosario { position: static; flex: 0 0 auto; background: transparent; margin-bottom: 0; }
 :root #lista-glosario { flex: 1 1 auto; min-height: 0; overflow-y: auto; margin: 0 -5vw; padding: 0.4vh 5vw 3vh;
   scrollbar-width: thin; scrollbar-color: rgba(var(--principal-rgb),0.65) rgba(var(--principal-rgb),0.08); }
-:root .contador-glosario { font-family: 'Source Serif 4', serif; }
+:root { --fuente-contador: 'Source Serif 4', serif; --factor-contador: 0.7; }
+/* numero de coincidencias, igual en el Glosario y en la busqueda de Leer: crece con A+ y nunca baja del minimo del texto secundario */
+:root .contador-glosario, :root .resumen-busqueda { font-family: var(--fuente-contador); color: var(--cita);
+  font-size: max(var(--letra-texto-min), calc(var(--base-verso) * var(--factor-contador) * var(--escala-texto, 1))); }
 
 /* ===== Recuadro de publicidad: igual en todas las pantallas (como en Leer) ===== */
 :root .contenido-ads { width: 100%; }

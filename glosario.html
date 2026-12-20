@@ -540,10 +540,14 @@ html[data-tema="ambar"]{--critico-fondo:#FFF3E5;--critico-barra:#93421D}
       });
     }
 
+    // Sin busqueda no hay contador
+    const n = filtrados.length;
+    const contador = f ? `<div class="contador-glosario">${n === 0 ? 'Sin coincidencias' : n === 1 ? '1 coincidencia' : n + ' coincidencias'}</div>` : '';
+
     main.innerHTML = `
       <div class="caja-busqueda-glosario">
         <input type="text" id="input-glosario" placeholder="Buscar un término…" autocomplete="off" value="${filtro.replace(/"/g, '&quot;')}">
-        <div class="contador-glosario">${filtrados.length} de ${terminos.length} términos</div>
+        ${contador}
       </div>
       <div id="lista-glosario">${listaHtml}</div>
     `;
