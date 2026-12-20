@@ -366,11 +366,13 @@ Valores compartidos en `scripts/generar-temas.py` (`LISTA_*`, `BTN_LECTURA`, `FI
 - `FRANJA_RELLENO` pasa de 8 a 6 px.
 
 **Excepciones**
-- **Marfil:** la frase de Inicio lleva halo oscuro (`--halo-frase: #1A100B`); su halo de barra es claro y la frase también.
+- **Marfil:** las dos líneas de Inicio llevan halo casi negro (`--halo-inicio: #100A07`); su halo de barra es claro y el texto también.
 - **Acerca de:** la frase lleva el mismo estilo de letra que en Inicio, pero sobre el papel: color de la página y sin halo.
-- **Pantallas angostas o letra grande:** el título «Santa Biblia 2026» y «Basada en la Biblia…» se reducen solo lo necesario para no tocar el menú (mínimos 14 y 9,5 px de pantalla); «Basada…» puede quedar más pequeña que antes. Esto resuelve el pendiente del menú anotado arriba.
+- **Pantallas angostas o letra grande:** el título «Santa Biblia 2026» y «Basada en la Reina Valera…» se reducen solo lo necesario para no tocar el menú (mínimos 14 y 9,5 px de pantalla); «Basada…» puede quedar más pequeña que antes. Esto resuelve el pendiente del menú anotado arriba.
 - **Tierra a 320 px:** la barra conserva 9,5 px para que «Favoritos» no toque el marco.
 - **Leer:** a 320 px, o con letra grande, el subtítulo «Reina Valera 1909 · Edición 2026» queda en dos líneas.
 - **Glosario:** a 360 px con letra 1,4 la franja crece unos 16 px.
+
+**Textos bajo «Santa Biblia 2026» (2026-12-19, versión A aprobada por Diego):** «Basada en la Reina Valera de 1909» y la frase a 13,5 px base, la frase en cursiva 600, y ambas con el mismo halo oscuro `--halo-inicio`. La descripción de `package.json` y `README.md` conservan la redacción «Basada en la Biblia Reina Valera de 1909».
 
 **Contadores de búsqueda:** «N coincidencias» / «1 coincidencia» / «Sin coincidencias» en Glosario (solo mientras se busca) y en la búsqueda de Leer, con el mismo estilo (`--fuente-contador`, `--factor-contador`; mínimo `--letra-texto-min`). En Leer cuenta versículos que contienen lo buscado.

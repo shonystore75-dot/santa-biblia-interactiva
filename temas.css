@@ -28,6 +28,7 @@
   --btn-nav-bg: rgba(255,255,255,0.12);
   --btn-nav-borde: rgba(214,172,85,0.5);
   --halo-sub: #041315;
+  --halo-inicio: #020A0A;
   --color-sub: #F0D27A;
   --principal-rgb: 18,97,106;
   --texto-rgb: 24,74,81;
@@ -94,6 +95,7 @@
   --btn-nav-bg: rgba(255,255,255,0.12);
   --btn-nav-borde: rgba(214,168,78,0.5);
   --halo-sub: #030910;
+  --halo-inicio: #020408;
   --color-sub: #F0D27A;
   --principal-rgb: 16,47,80;
   --texto-rgb: 23,43,71;
@@ -162,6 +164,7 @@
   --btn-nav-bg: rgba(255,255,255,0.12);
   --btn-nav-borde: rgba(213,163,72,0.5);
   --halo-sub: #140609;
+  --halo-inicio: #0A0304;
   --color-sub: #F0D27A;
   --principal-rgb: 100,29,43;
   --texto-rgb: 86,32,43;
@@ -228,6 +231,7 @@
   --btn-nav-bg: rgba(255,255,255,0.12);
   --btn-nav-borde: rgba(217,166,44,0.5);
   --halo-sub: #0B0E02;
+  --halo-inicio: #060701;
   --color-sub: #F0D27A;
   --principal-rgb: 53,70,9;
   --texto-rgb: 32,40,21;
@@ -294,6 +298,7 @@
   --btn-nav-bg: rgba(255,255,255,0.12);
   --btn-nav-borde: rgba(212,166,80,0.5);
   --halo-sub: #0E0906;
+  --halo-inicio: #070403;
   --color-sub: #F0D27A;
   --principal-rgb: 72,43,29;
   --texto-rgb: 57,36,25;
@@ -360,6 +365,7 @@
   --btn-nav-bg: rgba(255,255,255,0.12);
   --btn-nav-borde: rgba(215,173,88,0.5);
   --halo-sub: #0F0A13;
+  --halo-inicio: #08050A;
   --color-sub: #F0D27A;
   --principal-rgb: 73,50,95;
   --texto-rgb: 73,50,95;
@@ -425,6 +431,7 @@
   --btn-nav-bg: rgba(255,255,255,0.12);
   --btn-nav-borde: rgba(214,172,85,0.5);
   --halo-sub: #041315;
+  --halo-inicio: #020A0A;
   --color-sub: #F0D27A;
   --principal-rgb: 18,97,106;
   --texto-rgb: 24,74,81;
@@ -491,6 +498,7 @@
   --btn-nav-bg: rgba(255,255,255,0.10);
   --btn-nav-borde: rgba(213,172,96,0.5);
   --halo-sub: #06080B;
+  --halo-inicio: #030406;
   --color-sub: #F0D27A;
   --principal-rgb: 213,172,96;
   --texto-rgb: 245,240,229;
@@ -556,6 +564,7 @@
   --btn-nav-bg: rgba(89,57,45,0.08);
   --btn-nav-borde: rgba(169,104,53,0.55);
   --halo-sub: #F9F4EA;
+  --halo-inicio: #100A07;
   --color-sub: #7A4A22;
   --principal-rgb: 89,57,45;
   --texto-rgb: 89,57,45;
@@ -621,6 +630,7 @@
   --btn-nav-bg: rgba(255,255,255,0.12);
   --btn-nav-borde: rgba(215,160,68,0.5);
   --halo-sub: #1D0D06;
+  --halo-inicio: #0E0603;
   --color-sub: #F0D27A;
   --principal-rgb: 147,66,29;
   --texto-rgb: 113,57,31;
@@ -951,13 +961,13 @@ nav .item { -webkit-tap-highlight-color: transparent; }   /* sin el recuadro azu
 
 /* ===== Letras pequenas (LETRAS en generar-temas.py), iguales en las 9 paletas. Las variables -min son el tope al que temas.js
    puede reducir un texto para que no se parta ni toque el menu (px de pantalla; la del subtitulo, px base) ===== */
-:root { --letra-sub: 11px; --letra-sub-min: 10px; --letra-nota: 12px; --letra-nota-min: 9.5px; --letra-titulo-inicio-min: 14px; --letra-frase: 12px; --letra-frase-min: 9px; --letra-etiqueta: 10.25px; --letra-rotulo: 12px; --letra-nav: 11.5px; --letra-boton: 13px; --letra-boton-min: 12px; --letra-texto-min: 11px; --letra-aviso: 12.5px; --letra-parrafo: 14px; --btn-glosario: 34px; --halo-frase: var(--halo-sub); }
-/* excepcion Marfil: su halo de barra es claro y la frase de Inicio tambien, asi que la frase lleva halo oscuro */
-:root[data-tema="marfil"] { --halo-frase: #1A100B; }
+:root { --letra-sub: 11px; --letra-sub-min: 10px; --letra-nota: 13.5px; --letra-nota-min: 9.5px; --letra-titulo-inicio-min: 14px; --letra-frase: 13.5px; --letra-frase-min: 9px; --letra-etiqueta: 10.25px; --letra-rotulo: 12px; --letra-nav: 11.5px; --letra-boton: 13px; --letra-boton-min: 12px; --letra-texto-min: 11px; --letra-aviso: 12.5px; --letra-parrafo: 14px; --btn-glosario: 34px; }
 :root header:not(.hero) #subtitulo-header { font-size: var(--letra-sub); line-height: 1.15; margin-top: 1px; }
+/* las dos lineas bajo el titulo de Inicio llevan el mismo halo oscuro (--halo-inicio, por paleta) */
 :root header.hero .version-nota { font-size: var(--letra-nota); }
-:root header.hero .subtitulo { font-size: var(--letra-frase); font-weight: 500;
-  text-shadow: 0 0 1px var(--halo-frase), 0 0 2px var(--halo-frase), 0 0 3px var(--halo-frase), 0 0 4px var(--halo-frase), 0 0 5px var(--halo-frase), 0 0 6px var(--halo-frase), 0 0 8px var(--halo-frase), 0 0 10px var(--halo-frase), 0 0 14px var(--halo-frase); }
+:root header.hero .subtitulo { font-size: var(--letra-frase); font-weight: 600; }
+:root header.hero .version-nota, :root header.hero .subtitulo {
+  text-shadow: 0 0 1px var(--halo-inicio), 0 0 2px var(--halo-inicio), 0 0 2px var(--halo-inicio), 0 0 3px var(--halo-inicio), 0 0 3px var(--halo-inicio), 0 0 4px var(--halo-inicio), 0 0 5px var(--halo-inicio), 0 0 6px var(--halo-inicio), 0 0 8px var(--halo-inicio), 0 0 10px var(--halo-inicio), 0 0 14px var(--halo-inicio); }
 /* la misma frase en Acerca de: igual que en Inicio, pero sobre el papel (color de la pagina y sin halo) */
 :root .bloque-insignia .lema { font-size: var(--letra-frase); font-style: italic; font-weight: 500; }
 :root .phone .etiqueta-versiculo { font-size: var(--letra-etiqueta); line-height: 12px; }

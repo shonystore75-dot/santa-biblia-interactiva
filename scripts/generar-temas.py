@@ -264,7 +264,7 @@ def reglas_listas_lectura_etiqueta():
 ''' % dict(max=LISTA_ESCALA_MAX, tit=LISTA_TITULO, txt=LISTA_TEXTO, ref=LISTA_REF, btn=BTN_LECTURA, fila=FILA_LECTURA, x=ETIQUETA_VERSICULO_X)
 
 # Letras pequenas (px base; el telefono las amplia con su letra de sistema). Minimo del texto secundario: 11 px
-LETRAS={'sub':11,'sub-min':10,'nota':12,'nota-min':9.5,'titulo-inicio-min':14,'frase':12,'frase-min':9,'etiqueta':10.25,
+LETRAS={'sub':11,'sub-min':10,'nota':13.5,'nota-min':9.5,'titulo-inicio-min':14,'frase':13.5,'frase-min':9,'etiqueta':10.25,
         'rotulo':12,'nav':11.5,'boton':13,'boton-min':12,'texto-min':11,'aviso':12.5,'parrafo':14}
 BTN_GLOSARIO=34        # px, lado de A- / A+ del Glosario (los de Leer miden BTN_LECTURA)
 
@@ -272,13 +272,13 @@ def reglas_letras():
     return '''
 /* ===== Letras pequenas (LETRAS en generar-temas.py), iguales en las 9 paletas. Las variables -min son el tope al que temas.js
    puede reducir un texto para que no se parta ni toque el menu (px de pantalla; la del subtitulo, px base) ===== */
-:root { %(vars)s; --btn-glosario: %(btn)dpx; --halo-frase: var(--halo-sub); }
-/* excepcion Marfil: su halo de barra es claro y la frase de Inicio tambien, asi que la frase lleva halo oscuro */
-:root[data-tema="marfil"] { --halo-frase: #1A100B; }
+:root { %(vars)s; --btn-glosario: %(btn)dpx; }
 :root header:not(.hero) #subtitulo-header { font-size: var(--letra-sub); line-height: 1.15; margin-top: 1px; }
+/* las dos lineas bajo el titulo de Inicio llevan el mismo halo oscuro (--halo-inicio, por paleta) */
 :root header.hero .version-nota { font-size: var(--letra-nota); }
-:root header.hero .subtitulo { font-size: var(--letra-frase); font-weight: 500;
-  text-shadow: 0 0 1px var(--halo-frase), 0 0 2px var(--halo-frase), 0 0 3px var(--halo-frase), 0 0 4px var(--halo-frase), 0 0 5px var(--halo-frase), 0 0 6px var(--halo-frase), 0 0 8px var(--halo-frase), 0 0 10px var(--halo-frase), 0 0 14px var(--halo-frase); }
+:root header.hero .subtitulo { font-size: var(--letra-frase); font-weight: 600; }
+:root header.hero .version-nota, :root header.hero .subtitulo {
+  text-shadow: 0 0 1px var(--halo-inicio), 0 0 2px var(--halo-inicio), 0 0 2px var(--halo-inicio), 0 0 3px var(--halo-inicio), 0 0 3px var(--halo-inicio), 0 0 4px var(--halo-inicio), 0 0 5px var(--halo-inicio), 0 0 6px var(--halo-inicio), 0 0 8px var(--halo-inicio), 0 0 10px var(--halo-inicio), 0 0 14px var(--halo-inicio); }
 /* la misma frase en Acerca de: igual que en Inicio, pero sobre el papel (color de la pagina y sin halo) */
 :root .bloque-insignia .lema { font-size: var(--letra-frase); font-style: italic; font-weight: 500; }
 :root .phone .etiqueta-versiculo { font-size: var(--letra-etiqueta); line-height: 12px; }
@@ -305,7 +305,9 @@ def css():
            ('sobre-nav',d['sobre_nav']),('sobre-nav-suave',d['sobre_nav_suave']),('acento-nav',d['acento_nav']),('icono-nav',d['icono_nav']),
            ('principal',d['principal']),('sobre-principal',d['sobre_principal']),('cita',d['cita']),
            ('oscuro',d['oscuro']),('sobre-oscuro',d['sobre_oscuro']),('sobre-acento',d['sobre_acento']),('acento-btn',d['acento_btn']),('oro-linea',d['oro_linea']),('oro-borde',d['oro_borde']),('oro-marco',d['oro_marco']),('oro-marco-linea',d['oro_marco_linea']),('oro-icono',d['icono_nav']),('oro-brillo',d['oro_brillo']),('oro-radio',d['oro_radio']),('oro-sombra',d['oro_sombra']),
-           ('btn-nav-bg',d['btn_nav_bg']),('btn-nav-borde',d['btn_nav_borde']),('halo-sub',mix(d['nav'],'#000000',0.80) if L(d['nav'])<0.5 else mix(d['nav'],'#FFFFFF',0.55)),('color-sub','#7A4A22' if marfil else d['acento_nav']),
+           ('btn-nav-bg',d['btn_nav_bg']),('btn-nav-borde',d['btn_nav_borde']),('halo-sub',mix(d['nav'],'#000000',0.80) if L(d['nav'])<0.5 else mix(d['nav'],'#FFFFFF',0.55)),
+           # halo de las lineas de Inicio: el de la barra oscurecido a la mitad. Excepcion Marfil: su halo de barra es claro y el texto de Inicio tambien
+           ('halo-inicio','#100A07' if marfil else mix(mix(d['nav'],'#000000',0.80),'#000000',0.50)),('color-sub','#7A4A22' if marfil else d['acento_nav']),
            ('principal-rgb',triple(d['principal'])),('texto-rgb',triple(d['texto'])),('acento-rgb',triple(d['acento'])),('hero-rgb',triple(d['hero'])),
            ('titulo-rollo','#3B2A1C' if n=='nocturna' else (d['texto'] if (marfil or azul) else d['nav'])),
            ('tarjeta-rgb',triple(d['tarjeta'])),('sombra-rgb','0,0,0' if n in ('nocturna','azul') else triple(d['texto'])),
