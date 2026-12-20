@@ -375,4 +375,6 @@ Valores compartidos en `scripts/generar-temas.py` (`LISTA_*`, `BTN_LECTURA`, `FI
 
 **Textos bajo «Santa Biblia 2026» (2026-12-19, versión A aprobada por Diego):** «Basada en la Reina Valera de 1909» y la frase a 13,5 px base, la frase en cursiva 600, y ambas con el mismo halo oscuro `--halo-inicio`. La descripción de `package.json` y `README.md` conservan la redacción «Basada en la Biblia Reina Valera de 1909».
 
+**Cuarto pergamino «Mapas» en Explorar (2026-12-19):** subtítulo «Lugares y rutas», abre `mapas.html` (la pestaña «Guía» no cambia). Imagen `mapas.webp` (800×495), recortada de `Mapa antiguo al atardecer dorado.png`. El cuarto rollo usa el papiro 2 para no repetir el del primero a su lado. Las imágenes de las tarjetas se precargan con el papiro y las varas.
+
 **Contadores de búsqueda:** «N coincidencias» / «1 coincidencia» / «Sin coincidencias» en Glosario (solo mientras se busca) y en la búsqueda de Leer, con el mismo estilo (`--fuente-contador`, `--factor-contador`; mínimo `--letra-texto-min`). En Leer cuenta versículos que contienen lo buscado.

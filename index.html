@@ -350,6 +350,7 @@ html[data-tema="ambar"]{--critico-fondo:#FFF3E5;--critico-barra:#93421D}
   /* historias.jpg (500x281) se conserva en la carpeta por si hay que volver atrás. */
   .icono-historias-img { background-image: url('historias-rollo.jpg'); }
   .icono-oraciones-img { background-image: url('oraciones.jpg'); }
+  .icono-mapas-img { background-image: url('mapas.webp'); }
 
   .rollo .titulo {
     font-family: 'Cinzel', serif;
@@ -820,6 +821,7 @@ html[data-tema="ambar"]{--critico-fondo:#FFF3E5;--critico-barra:#93421D}
     obtenerTarjetaLeer(),
     { href: 'historias.html', clase: 'icono-historias-img', titulo: 'Historias', desc: 'Relatos ilustrados' },
     { href: 'oraciones.html', clase: 'icono-oraciones-img', titulo: 'Oraciones', desc: 'Oraciones y cánticos' },
+    { href: 'mapas.html', clase: 'icono-mapas-img', titulo: 'Mapas', desc: 'Lugares y rutas' },
   ];
 
   // ---------- Carrusel de rollos ----------
@@ -835,7 +837,7 @@ html[data-tema="ambar"]{--critico-fondo:#FFF3E5;--critico-barra:#93421D}
     const N = tarjetasExplorar.length;
     esc.innerHTML = tarjetasExplorar.map((t, i) => `
       <a class="rollo" href="${t.href}" draggable="false" data-indice="${i}" aria-label="${t.titulo}">
-        <div class="rollo-sombra"><div class="hoja p${i % 3 + 1}"></div></div>
+        <div class="rollo-sombra"><div class="hoja p${N % 3 === 1 && i === N - 1 ? 2 : i % 3 + 1}"></div></div>
         <div class="enrollado izq"></div><div class="enrollado der"></div>
         <div class="contenido">
           <div class="imagen ${t.clase}">${t.interior || ''}</div>
@@ -980,7 +982,8 @@ html[data-tema="ambar"]{--critico-fondo:#FFF3E5;--critico-barra:#93421D}
 
     // Se muestra el carrusel (con fade) cuando las imágenes ya están decodificadas;
     // si alguna tarda o falla, se muestra igual a los 2,5 s.
-    const imagenesRollo = ['texturas/papiro-1.webp', 'texturas/papiro-2.webp', 'texturas/papiro-3.webp', 'texturas/vara.webp'];
+    const imagenesRollo = ['texturas/papiro-1.webp', 'texturas/papiro-2.webp', 'texturas/papiro-3.webp', 'texturas/vara.webp',
+      'continuar-rollo.jpg', 'historias-rollo.jpg', 'oraciones.jpg', 'mapas.webp'];   // y la imagen de cada tarjeta
     const cargas = imagenesRollo.map(src => new Promise(resolver => {
       const im = new Image();
       im.onload = im.onerror = () => resolver();
